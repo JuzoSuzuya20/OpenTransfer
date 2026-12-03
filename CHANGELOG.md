@@ -5,6 +5,24 @@ a major version for a change that needs action on an existing instance (data, co
 version for a large update, a patch version for fixes. Each version is a `vX.Y.Z` tag, and the image is
 published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` follows `main`.
 
+## [1.6.0] — unreleased
+
+### Added
+
+- A guided tour for members. On their first sign-in (accounts that already exist included), the
+  application offers one minute over its real pages: where to drop the files, how long the link works
+  and who receives it, how to create it, how to request files from someone without an account, and
+  where every share ends up. It is skipped in one click (or Escape), never comes back by itself, and
+  starts again from My profile. Its file requests step leaves when file requests are off; admins are
+  not offered it but may start it from their profile; the guests of a file request never see it.
+  The server keeps when it was seen (`users.tour_seen_at`, a new column filled by a migration)
+- A notification may carry an action button: after the tour, "Restart"
+
+### Fixed
+
+- The smoke test of the CI now and then refused a second factor code: it waits for a fresh TOTP
+  period before signing in again
+
 ## [1.5.9] — 2026-11-18
 
 ### Fixed
