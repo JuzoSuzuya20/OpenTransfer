@@ -11,6 +11,8 @@ import { handedOverFiles } from './lib/quickSendHandoff'
 import Downloader from './components/downloader.vue'
 import Auth from './components/auth.vue'
 import ConfirmDialog from './components/ConfirmDialog.vue'
+import GuidedTour from './components/GuidedTour.vue'
+import { shouldOfferTour } from './lib/tour'
 import { useConfirmDialog } from './composables/useConfirmDialog'
 import { SIGNED_OUT_KEY } from './lib/forcedSso'
 import CommandPalette from './components/CommandPalette.vue'
@@ -18,7 +20,7 @@ import NotFoundPage from './pages/NotFoundPage.vue'
 
 import { domData, domError, domSuccess } from './domData'
 import { emitter, store } from './store'
-import { logout, getMyProfile, updateMyProfile } from './api'
+import { logout, getMyProfile, updateMyProfile, markTourSeen } from './api'
 import { resolveRoute, settingsTabToPath, legacyHashToPath } from './lib/router'
 import { whenIdle } from './lib/idle'
 import { scrollAfterNavigation } from './lib/navigationScroll'
@@ -61,6 +63,18 @@ const logoTimestamp = ref(Date.now())
 const logoUrl = computed(() => `/images/logo.png?t=${logoTimestamp.value}`)
 
 const commandPalette = ref(null)
+
+// The guided tour: offered once to a member who never saw it (lib/tour), started again from the
+// profile (startTour) or from the toast that follows it. Seen however it ends; a mark that fails is
+// not shown: the tour then comes back at the next sign-in.
+const tour = ref(null)
+const onTourEnded = (how) => {
+  markTourSeen().catch(() => {})
+  toast.info(t.value(how === 'finished' ? 'tour.toast.finished' : 'tour.toast.skipped'), {
+    action: { label: t.value('tour.toast.restart'), run: () => tour.value?.start(1) }
+  })
+}
+const startTourAgain = () => tour.value?.start(1)
 
 // The quick "New share" window (the send component, compact). It does not close while it sends.
 const quickSendOpen = ref(false)
@@ -211,6 +225,10 @@ watch(
       const profile = await getMyProfile()
       userName.value = profile.name ?? ''
       userAvatarSeed.value = profile.avatar_seed ?? ''
+      if (shouldOfferTour({ profile, admin: store.isAdmin(), guest: store.isGuest(), mustChangePassword: store.mustChangePassword })) {
+        await nextTick()
+        tour.value?.start(0)
+      }
       // An account that never chose keeps the language of the screen for its emails
       const screenLanguage = localStorage.getItem('language')
       if (!profile.language && screenLanguage) {
@@ -289,6 +307,7 @@ onMounted(() => {
 
   emitter.on('showPasswordResetForm', () => navigate('/profile'))
   emitter.on('settingsNavigate', handleSettingsNavigate)
+  emitter.on('startTour', startTourAgain)
   // The branding settings uploaded a logo, or went back to the default one
   emitter.on('logoChanged', (isDefault) => {
     defaultLogo.value = isDefault
@@ -298,6 +317,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('popstate', onPopState)
+  emitter.off('startTour', startTourAgain)
 })
 </script>
 
@@ -360,6 +380,13 @@ onBeforeUnmount(() => {
     </footer>
 
     <ConfirmDialog />
+    <GuidedTour
+      v-if="store.isLoggedIn() && !store.isGuest()"
+      ref="tour"
+      :file-requests="allowFileRequests"
+      :app-name="applicationName || 'OpenTransfer'"
+      @ended="onTourEnded"
+    />
     <Teleport to="body">
       <Transition name="ot-dialog">
         <div v-if="quickSendOpen" class="quick-send-overlay" @click.self="closeQuickSend" @keydown.esc="closeQuickSend">

@@ -1344,6 +1344,21 @@ export const getMyProfile = async () => {
   return data.data.user
 }
 
+// The guided tour was seen (skipped or finished): the server keeps the first date (UsersController)
+export const markTourSeen = async () => {
+  const response = await fetchWithAuth(`${apiUrl}/api/users/me/tour-seen`, {
+    method: 'POST',
+    headers: {
+      ...addJsonHeader()
+    }
+  })
+  const data = await response.json()
+  if (!response.ok) {
+    throw new Error(data.message)
+  }
+  return data.data.tour_seen_at
+}
+
 export const createFirstUser = async (user) => {
   const response = await fetch(`${apiUrl}/api/setup`, {
     method: 'POST',

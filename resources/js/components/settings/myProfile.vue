@@ -2,11 +2,12 @@
 import { ref, onMounted, defineExpose, nextTick } from 'vue'
 import OtPassword from '../layout/OtPassword.vue'
 import { getMyProfile, updateMyProfile, getAvailableAuthProviders, unlinkProvider } from '../../api'
-import { CircleX, UserRoundCheck, UserRoundPen, Fingerprint, Link, Unlink, Save } from 'lucide-vue-next'
+import { CircleX, UserRoundCheck, UserRoundPen, Fingerprint, Link, Unlink, Save, Play } from 'lucide-vue-next'
 import UserAvatar from '../layout/UserAvatar.vue'
 import OtSkeleton from '../layout/OtSkeleton.vue'
 import { useToast } from '../../toasts'
-import { store } from '../../store'
+import { store, emitter } from '../../store'
+import { domData } from '../../domData'
 import TwoFactorSettings from './TwoFactorSettings.vue'
 import EmailChange from './EmailChange.vue'
 
@@ -131,6 +132,10 @@ const savePassword = async () => {
   }
 }
 
+// The guided tour again, from its first step (App.vue starts it)
+const fileRequests = domData().allow_reverse_shares === true
+const startTour = () => emitter.emit('startTour')
+
 //define exposed methods
 defineExpose({
   saveUser
@@ -215,6 +220,17 @@ const handleUnlinkProvider = async (provider) => {
           </button>
         </div>
         <p class="help-text" v-if="profile.account?.change_password === false">{{ $t('settings.account.password_managed_by_organisation') }}</p>
+      </section>
+
+      <section class="ot-card profile-card" id="guided_tour" aria-labelledby="h-guided-tour">
+        <h2 class="ot-card-title" id="h-guided-tour">{{ $t('tour.profile.title') }}</h2>
+        <p class="card-description">{{ fileRequests ? $t('tour.profile.text') : $t('tour.profile.text_no_requests') }}</p>
+        <div class="profile-actions">
+          <button type="button" @click="startTour">
+            <Play aria-hidden="true" />
+            {{ $t('tour.profile.button') }}
+          </button>
+        </div>
       </section>
 
       <section class="ot-card profile-card" id="linked_accounts" aria-labelledby="h-linked" v-if="availableAuthProviders.length > 0">
