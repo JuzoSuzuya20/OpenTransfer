@@ -18,6 +18,14 @@ published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` fol
   The server keeps when it was seen (`users.tour_seen_at`, a new column filled by a migration)
 - A notification may carry an action button: after the tour, "Restart"
 
+### Security
+
+- The PHP dependencies are brought up to date against 23 advisories published from 2026-11-17 to
+  2026-12-03: laravel/framework 13.45 (validation bypassed with an empty array key), Symfony 8.2
+  (http-kernel: forwarded headers that change the URLs it builds; mailer: `require_tls` bypassed and
+  replies injected after STARTTLS by a man in the middle; routing; serializer), twig/twig 3.31 and
+  web-auth/webauthn-lib 5.3.17 (the passkeys). `composer audit` finds none left
+
 ### Fixed
 
 - The smoke test of the CI now and then refused a second factor code: it waits for a fresh TOTP
