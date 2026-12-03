@@ -1236,5 +1236,65 @@
   "toast": {
     "region": "Meldingen",
     "close": "Melding sluiten"
+  },
+  "tour": {
+    "welcome": {
+      "title": "Welkom bij {name}",
+      "text": "In één minuut laten we je het belangrijkste zien om aan de slag te gaan.",
+      "send_title": "Bestanden versturen",
+      "send_text": "naar een of meer personen, via een link of per e-mail",
+      "ask_title": "Bestanden opvragen",
+      "ask_text": "bij iemand zonder account",
+      "find_title": "Je shares terugvinden",
+      "find_text": "opnieuw kopiëren, verlengen, verwijderen",
+      "start": "Rondleiding starten",
+      "later": "Je kunt hem altijd opnieuw bekijken via Mijn profiel."
+    },
+    "skip": "Rondleiding overslaan",
+    "close": "Rondleiding sluiten",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "counter": "Stap {number} van {total}",
+    "announce": "Stap {number} van {total}: {title}",
+    "files": {
+      "title": "Voeg je bestanden toe",
+      "text": "Sleep je bestanden hierheen vanaf je computer, of klik op “Bladeren” om ze te kiezen. Je kunt er meerdere toevoegen, zelfs een hele map.",
+      "text_touch": "Tik op “Bladeren” om je bestanden of foto's te kiezen. Je kunt er meerdere tegelijk toevoegen."
+    },
+    "access": {
+      "title": "Kies de duur en de ontvangers",
+      "text": "Kies hoe lang de link werkt. Klik op “Per e-mail versturen” en typ het adres van de persoon: die ontvangt de link direct. Je kunt ook een wachtwoord toevoegen."
+    },
+    "create": {
+      "title": "Maak de link",
+      "text": "Is alles klaar? Klik hier. Je bestanden worden verstuurd en je krijgt een link om te kopiëren; je ontvangers krijgen hem per e-mail."
+    },
+    "requests": {
+      "title": "Vraag iemand om bestanden",
+      "text": "Wacht je op documenten van iemand zonder account? Vul hier het adres in: die persoon krijgt een link, uploadt de bestanden, en jij vindt ze terug in Mijn shares."
+    },
+    "shares": {
+      "title": "Vind je shares terug",
+      "text": "Alles wat je verstuurt of ontvangt, komt hier terecht. Per share kun je de link opnieuw kopiëren, zien of hij is gedownload, hem verlengen of verwijderen."
+    },
+    "end": {
+      "title": "Dat was het!",
+      "text": "Je kent nu het belangrijkste: bestanden versturen, opvragen en je shares terugvinden.",
+      "text_no_requests": "Je kent nu het belangrijkste: bestanden versturen en je shares terugvinden.",
+      "hint": "Deze rondleiding later opnieuw bekijken: Mijn profiel › Rondleiding.",
+      "restart": "Opnieuw beginnen",
+      "finish": "Klaar"
+    },
+    "toast": {
+      "skipped": "Rondleiding overgeslagen. Je vindt hem terug in Mijn profiel.",
+      "finished": "Rondleiding afgerond. Veel plezier!",
+      "restart": "Opnieuw"
+    },
+    "profile": {
+      "title": "Rondleiding",
+      "text": "Bekijk in één minuut opnieuw hoe je bestanden verstuurt, opvraagt en je shares terugvindt.",
+      "text_no_requests": "Bekijk in één minuut opnieuw hoe je bestanden verstuurt en je shares terugvindt.",
+      "button": "Rondleiding opnieuw bekijken"
+    }
   }
 }

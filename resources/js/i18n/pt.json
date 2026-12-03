@@ -1236,5 +1236,65 @@
   "toast": {
     "region": "Notificações",
     "close": "Fechar a notificação"
+  },
+  "tour": {
+    "welcome": {
+      "title": "Bem-vindo a {name}",
+      "text": "Num minuto, mostramos-lhe o essencial para começar.",
+      "send_title": "Enviar ficheiros",
+      "send_text": "a uma ou várias pessoas, por ligação ou por e-mail",
+      "ask_title": "Pedir ficheiros",
+      "ask_text": "a alguém que não tem conta",
+      "find_title": "Encontrar as suas partilhas",
+      "find_text": "copiá-las de novo, prolongá-las, eliminá-las",
+      "start": "Começar a visita",
+      "later": "Pode revê-la quando quiser em O meu perfil."
+    },
+    "skip": "Saltar a visita",
+    "close": "Fechar a visita",
+    "next": "Seguinte",
+    "previous": "Anterior",
+    "counter": "Passo {number} de {total}",
+    "announce": "Passo {number} de {total}: {title}",
+    "files": {
+      "title": "Adicione os seus ficheiros",
+      "text": "Arraste os seus ficheiros para aqui a partir do computador, ou clique em «Procurar» para os escolher. Pode adicionar vários, e até uma pasta inteira.",
+      "text_touch": "Toque em «Procurar» para escolher os seus ficheiros ou fotografias. Pode adicionar vários de uma vez."
+    },
+    "access": {
+      "title": "Escolha a duração e os destinatários",
+      "text": "Escolha durante quanto tempo a ligação funciona. Clique em «Enviar por e-mail» e escreva o endereço da pessoa: receberá a ligação diretamente. Também pode adicionar uma palavra-passe."
+    },
+    "create": {
+      "title": "Crie a ligação",
+      "text": "Quando estiver tudo pronto, clique aqui. Os seus ficheiros são enviados e obtém uma ligação para copiar; os seus destinatários recebem-na por e-mail."
+    },
+    "requests": {
+      "title": "Peça ficheiros a alguém",
+      "text": "Espera documentos de alguém que não tem conta? Indique aqui o endereço: a pessoa recebe uma ligação, deposita os ficheiros e encontra-os em As minhas partilhas."
+    },
+    "shares": {
+      "title": "Encontre as suas partilhas",
+      "text": "Tudo o que envia ou recebe fica aqui. Para cada partilha, pode copiar de novo a ligação, ver se foi transferida, prolongá-la ou eliminá-la."
+    },
+    "end": {
+      "title": "É tudo!",
+      "text": "Já conhece o essencial: enviar ficheiros, pedi-los e encontrar as suas partilhas.",
+      "text_no_requests": "Já conhece o essencial: enviar ficheiros e encontrar as suas partilhas.",
+      "hint": "Para rever esta visita mais tarde: O meu perfil › Visita guiada.",
+      "restart": "Recomeçar",
+      "finish": "Terminar"
+    },
+    "toast": {
+      "skipped": "Visita saltada. Encontra-a em O meu perfil.",
+      "finished": "Visita terminada. Bom trabalho!",
+      "restart": "Recomeçar"
+    },
+    "profile": {
+      "title": "Visita guiada",
+      "text": "Reveja num minuto como enviar ficheiros, pedi-los e encontrar as suas partilhas.",
+      "text_no_requests": "Reveja num minuto como enviar ficheiros e encontrar as suas partilhas.",
+      "button": "Rever a visita"
+    }
   }
 }

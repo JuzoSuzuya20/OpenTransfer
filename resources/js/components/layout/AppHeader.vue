@@ -65,6 +65,7 @@ const navItems = computed(() =>
         :key="item.to"
         :to="item.to"
         class="app-nav-item"
+        :data-tour-tab="item.route"
         :class="{ active: routeName === item.route }"
         :aria-current="routeName === item.route ? 'page' : null"
       >

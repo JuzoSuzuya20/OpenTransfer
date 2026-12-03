@@ -1236,5 +1236,65 @@
   "toast": {
     "region": "Notifiche",
     "close": "Chiudi la notifica"
+  },
+  "tour": {
+    "welcome": {
+      "title": "Benvenuto su {name}",
+      "text": "In un minuto ti mostriamo l'essenziale per iniziare.",
+      "send_title": "Inviare file",
+      "send_text": "a una o più persone, tramite link o e-mail",
+      "ask_title": "Richiedere file",
+      "ask_text": "a chi non ha un account",
+      "find_title": "Ritrovare le tue condivisioni",
+      "find_text": "ricopiarle, prolungarle, eliminarle",
+      "start": "Inizia la visita",
+      "later": "Puoi rivederla quando vuoi da Il mio profilo."
+    },
+    "skip": "Salta la visita",
+    "close": "Chiudi la visita",
+    "next": "Avanti",
+    "previous": "Indietro",
+    "counter": "Passo {number} di {total}",
+    "announce": "Passo {number} di {total}: {title}",
+    "files": {
+      "title": "Aggiungi i tuoi file",
+      "text": "Trascina qui i tuoi file dal computer, oppure fai clic su «Sfoglia» per sceglierli. Puoi aggiungerne più di uno, anche un'intera cartella.",
+      "text_touch": "Tocca «Sfoglia» per scegliere i tuoi file o le tue foto. Puoi aggiungerne più di uno alla volta."
+    },
+    "access": {
+      "title": "Scegli la durata e i destinatari",
+      "text": "Scegli per quanto tempo funziona il link. Fai clic su «Invia per e-mail» e digita l'indirizzo della persona: riceverà il link direttamente. Puoi anche aggiungere una password."
+    },
+    "create": {
+      "title": "Crea il link",
+      "text": "Quando è tutto pronto, fai clic qui. I tuoi file vengono inviati e ottieni un link da copiare; i tuoi destinatari lo ricevono per e-mail."
+    },
+    "requests": {
+      "title": "Richiedi file a qualcuno",
+      "text": "Aspetti documenti da qualcuno che non ha un account? Inserisci qui il suo indirizzo: riceve un link, deposita i suoi file e li ritrovi in Le mie condivisioni."
+    },
+    "shares": {
+      "title": "Ritrova le tue condivisioni",
+      "text": "Tutto ciò che invii o ricevi finisce qui. Per ogni condivisione puoi ricopiare il link, vedere se è stata scaricata, prolungarla o eliminarla."
+    },
+    "end": {
+      "title": "È tutto!",
+      "text": "Conosci l'essenziale: inviare file, richiederli e ritrovare le tue condivisioni.",
+      "text_no_requests": "Conosci l'essenziale: inviare file e ritrovare le tue condivisioni.",
+      "hint": "Per rivedere questa visita più tardi: Il mio profilo › Visita guidata.",
+      "restart": "Ricomincia dall'inizio",
+      "finish": "Fine"
+    },
+    "toast": {
+      "skipped": "Visita saltata. La ritrovi in Il mio profilo.",
+      "finished": "Visita terminata. Buon lavoro!",
+      "restart": "Riavvia"
+    },
+    "profile": {
+      "title": "Visita guidata",
+      "text": "Rivedi in un minuto come inviare file, richiederli e ritrovare le tue condivisioni.",
+      "text_no_requests": "Rivedi in un minuto come inviare file e ritrovare le tue condivisioni.",
+      "button": "Rivedi la visita"
+    }
   }
 }

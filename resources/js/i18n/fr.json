@@ -1236,5 +1236,65 @@
   "toast": {
     "region": "Notifications",
     "close": "Fermer la notification"
+  },
+  "tour": {
+    "welcome": {
+      "title": "Bienvenue sur {name}",
+      "text": "En une minute, on vous montre l'essentiel pour vous en servir.",
+      "send_title": "Envoyer des fichiers",
+      "send_text": "à une ou plusieurs personnes, par lien ou par e-mail",
+      "ask_title": "Demander des fichiers",
+      "ask_text": "à quelqu'un qui n'a pas de compte",
+      "find_title": "Retrouver vos partages",
+      "find_text": "les recopier, les prolonger, les supprimer",
+      "start": "Commencer la visite",
+      "later": "Vous pourrez la revoir quand vous voulez depuis Mon profil."
+    },
+    "skip": "Passer la visite",
+    "close": "Fermer la visite",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "counter": "Étape {number} sur {total}",
+    "announce": "Étape {number} sur {total} : {title}",
+    "files": {
+      "title": "Ajoutez vos fichiers",
+      "text": "Faites glisser vos fichiers ici depuis votre ordinateur, ou cliquez sur « Parcourir » pour les choisir. Vous pouvez en mettre plusieurs, et même un dossier entier.",
+      "text_touch": "Touchez « Parcourir » pour choisir vos fichiers ou vos photos. Vous pouvez en mettre plusieurs d'un coup."
+    },
+    "access": {
+      "title": "Choisissez la durée et les destinataires",
+      "text": "Choisissez combien de temps le lien marche. Cliquez sur « Envoyer par e-mail » et tapez l'adresse de la personne : elle recevra le lien directement. Vous pouvez aussi ajouter un mot de passe."
+    },
+    "create": {
+      "title": "Créez le lien",
+      "text": "Quand tout est prêt, cliquez ici. Vos fichiers sont envoyés et vous obtenez un lien à copier ; vos destinataires, eux, le reçoivent par e-mail."
+    },
+    "requests": {
+      "title": "Demandez des fichiers à quelqu'un",
+      "text": "Vous attendez des documents d'une personne qui n'a pas de compte ? Indiquez son adresse ici : elle reçoit un lien, dépose ses fichiers, et vous les retrouvez dans Mes partages."
+    },
+    "shares": {
+      "title": "Retrouvez vos partages",
+      "text": "Tout ce que vous envoyez ou recevez se retrouve ici. Pour chaque partage, vous pouvez recopier le lien, voir s'il a été téléchargé, le prolonger ou le supprimer."
+    },
+    "end": {
+      "title": "C'est tout !",
+      "text": "Vous savez l'essentiel : envoyer des fichiers, en demander, et retrouver vos partages.",
+      "text_no_requests": "Vous savez l'essentiel : envoyer des fichiers et retrouver vos partages.",
+      "hint": "Pour revoir cette visite plus tard : Mon profil › Visite guidée.",
+      "restart": "Revoir depuis le début",
+      "finish": "Terminer"
+    },
+    "toast": {
+      "skipped": "Visite passée. Vous la retrouverez dans Mon profil.",
+      "finished": "Visite terminée. Bonne utilisation !",
+      "restart": "Relancer"
+    },
+    "profile": {
+      "title": "Visite guidée",
+      "text": "Revoyez en une minute comment envoyer des fichiers, en demander, et retrouver vos partages.",
+      "text_no_requests": "Revoyez en une minute comment envoyer des fichiers et retrouver vos partages.",
+      "button": "Revoir la visite"
+    }
   }
 }

@@ -165,7 +165,7 @@ const deletingFraction = computed(() => (deleting.value ? Math.max(0.06, deletin
       </dl>
     </aside>
 
-    <section class="my-shares-list" aria-labelledby="h-list">
+    <section class="my-shares-list" aria-labelledby="h-list" data-tour="shares">
       <div class="list-head">
         <h1 class="ot-page-title" id="h-list">{{ t('nav.my_shares') }}</h1>
         <div class="ot-segmented" role="tablist" :aria-label="t('shares.filter')">

@@ -953,7 +953,7 @@ const filesByDirectory = computed(() => {
       </div>
 
       <template v-else>
-        <section class="ot-card send-files" :class="{ 'has-files': rows.length > 0 }" aria-labelledby="h-files">
+        <section class="ot-card send-files" :class="{ 'has-files': rows.length > 0 }" aria-labelledby="h-files" :data-tour="compact ? null : 'files'">
           <h2 class="ot-card-title" id="h-files">
             <template v-if="rows.length > 0">
               {{ $t('send.total', { count: uploadBasket.length, size: niceFileSize(totalSize), max: niceFileSize(maxShareSize) }) }}
@@ -1066,7 +1066,7 @@ const filesByDirectory = computed(() => {
           </button>
         </section>
 
-        <section class="ot-card send-access" v-if="!compact && !isDrop" aria-labelledby="h-access">
+        <section class="ot-card send-access" v-if="!compact && !isDrop" aria-labelledby="h-access" data-tour="access">
           <h2 class="ot-card-title" id="h-access">{{ $t('uploader.access_title') }}</h2>
           <div class="send-chips">
             <button type="button" class="send-chip" :class="{ 'is-open': openOption === 'expiry' }" :aria-expanded="openOption === 'expiry'" aria-controls="send-opt-expiry" @click="toggleOption('expiry')">
@@ -1198,6 +1198,7 @@ const filesByDirectory = computed(() => {
           v-if="!isDrop"
           type="button"
           class="upload-button block cta"
+          :data-tour="compact ? null : 'create'"
           :disabled="uploadBasket.length === 0 || currentlyUploading"
           @click="uploadFiles"
         >

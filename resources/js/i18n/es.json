@@ -1236,5 +1236,65 @@
   "toast": {
     "region": "Notificaciones",
     "close": "Cerrar la notificación"
+  },
+  "tour": {
+    "welcome": {
+      "title": "Bienvenido a {name}",
+      "text": "En un minuto le mostramos lo esencial para empezar.",
+      "send_title": "Enviar archivos",
+      "send_text": "a una o varias personas, por enlace o por correo",
+      "ask_title": "Solicitar archivos",
+      "ask_text": "a alguien que no tiene cuenta",
+      "find_title": "Encontrar sus envíos",
+      "find_text": "copiarlos de nuevo, prolongarlos, eliminarlos",
+      "start": "Empezar la visita",
+      "later": "Puede volver a verla cuando quiera desde Mi perfil."
+    },
+    "skip": "Saltar la visita",
+    "close": "Cerrar la visita",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "counter": "Paso {number} de {total}",
+    "announce": "Paso {number} de {total}: {title}",
+    "files": {
+      "title": "Añada sus archivos",
+      "text": "Arrastre aquí sus archivos desde su ordenador, o haga clic en «Examinar» para elegirlos. Puede añadir varios, e incluso una carpeta entera.",
+      "text_touch": "Toque «Examinar» para elegir sus archivos o fotos. Puede añadir varios a la vez."
+    },
+    "access": {
+      "title": "Elija la duración y los destinatarios",
+      "text": "Elija cuánto tiempo funciona el enlace. Haga clic en «Enviar por correo» y escriba la dirección de la persona: recibirá el enlace directamente. También puede añadir una contraseña."
+    },
+    "create": {
+      "title": "Cree el enlace",
+      "text": "Cuando todo esté listo, haga clic aquí. Sus archivos se envían y obtiene un enlace para copiar; sus destinatarios lo reciben por correo."
+    },
+    "requests": {
+      "title": "Solicite archivos a alguien",
+      "text": "¿Espera documentos de alguien que no tiene cuenta? Indique aquí su dirección: recibe un enlace, deposita sus archivos y usted los encuentra en Mis envíos."
+    },
+    "shares": {
+      "title": "Encuentre sus envíos",
+      "text": "Todo lo que envía o recibe aparece aquí. Para cada envío puede copiar de nuevo el enlace, ver si se ha descargado, prolongarlo o eliminarlo."
+    },
+    "end": {
+      "title": "¡Eso es todo!",
+      "text": "Ya conoce lo esencial: enviar archivos, solicitarlos y encontrar sus envíos.",
+      "text_no_requests": "Ya conoce lo esencial: enviar archivos y encontrar sus envíos.",
+      "hint": "Para volver a ver esta visita más tarde: Mi perfil › Visita guiada.",
+      "restart": "Volver a empezar",
+      "finish": "Terminar"
+    },
+    "toast": {
+      "skipped": "Visita saltada. La encontrará en Mi perfil.",
+      "finished": "Visita terminada. ¡Todo listo!",
+      "restart": "Repetir"
+    },
+    "profile": {
+      "title": "Visita guiada",
+      "text": "Vea de nuevo en un minuto cómo enviar archivos, solicitarlos y encontrar sus envíos.",
+      "text_no_requests": "Vea de nuevo en un minuto cómo enviar archivos y encontrar sus envíos.",
+      "button": "Ver la visita de nuevo"
+    }
   }
 }

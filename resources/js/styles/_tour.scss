@@ -1,0 +1,340 @@
+// The guided tour (components/GuidedTour.vue): a veil over the page with a hole around the element
+// a step explains, a bubble beside it, a sheet at the bottom of a phone, and two windows (welcome,
+// end) in the middle. Colours from the tokens only: light and dark, the accent of the instance.
+
+.ot-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  color: var(--ot-text);
+}
+
+.ot-tour-veil {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.ot-tour-shade {
+  fill: var(--ot-tour-veil);
+}
+
+.ot-tour-ring {
+  fill: none;
+  stroke: var(--ot-accent-text);
+  stroke-width: 3;
+}
+
+// The holes and their rings follow the element as the page scrolls; no glide when motion is reduced
+.ot-tour-veil rect {
+  transition:
+    x calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out),
+    y calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out),
+    width calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out),
+    height calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out);
+}
+
+// --- What every box of the tour shares ---------------------------------------------------------
+
+.ot-tour-bubble,
+.ot-tour-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ot-line-field);
+  background: var(--ot-card);
+  box-shadow: var(--ot-shadow);
+
+  h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ot-heading);
+    text-wrap: balance;
+  }
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ot-text);
+  }
+}
+
+.ot-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+
+  button {
+    margin: 0;
+  }
+  // The skip stays on the left, the moves on the right
+  .ot-tour-skip {
+    margin-right: auto;
+    padding-left: 6px;
+    padding-right: 6px;
+    margin-left: -6px;
+  }
+
+  &.is-wide button {
+    flex: 1;
+    height: 44px;
+  }
+}
+
+.ot-tour-hint {
+  font-size: 0.8125rem !important;
+  color: var(--ot-muted) !important;
+}
+
+// --- The bubble beside the element ---------------------------------------------------------------
+
+.ot-tour-bubble {
+  position: fixed;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--ot-radius-lg);
+  animation: ot-tour-in calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out);
+}
+
+.ot-tour-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  background: var(--ot-card);
+  border: 1px solid var(--ot-line-field);
+  transform: rotate(45deg);
+
+  .is-below > & {
+    top: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .is-above > & {
+    top: 100%;
+    border-left: 0;
+    border-top: 0;
+  }
+  .is-right > & {
+    left: 0;
+    border-right: 0;
+    border-top: 0;
+  }
+  .is-left > & {
+    left: 100%;
+    border-left: 0;
+    border-bottom: 0;
+  }
+}
+
+.ot-tour-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ot-tour-counter {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ot-accent-text);
+}
+
+.ot-tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+
+  span {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--ot-line-field);
+    transition: width calc(var(--ot-dur) * var(--ot-motion)) var(--ot-ease-out);
+  }
+  .is-done {
+    background: var(--ot-line-strong);
+  }
+  .is-current {
+    width: 18px;
+    background: var(--ot-accent-text);
+  }
+}
+
+button.ot-tour-close {
+  width: 36px;
+  height: 36px;
+  margin: -8px -8px -8px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ot-muted);
+
+  &:hover {
+    background: var(--ot-raised);
+    color: var(--ot-heading);
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// --- The welcome and the end, in the middle -------------------------------------------------------
+
+.ot-tour-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.ot-tour-dialog {
+  width: 500px;
+  max-width: 100%;
+  gap: 18px;
+  padding: 32px;
+  border-radius: 12px;
+  animation: ot-tour-in calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out);
+
+  h2 {
+    font-size: 1.5rem;
+  }
+  .ot-tour-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ot-tour-copy > p:not(.ot-tour-hint) {
+    font-size: 0.9375rem;
+  }
+  > .ot-tour-hint {
+    margin-top: -6px;
+    text-align: center;
+  }
+}
+
+.ot-tour-badge {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ot-accent-soft);
+  color: var(--ot-accent-text);
+
+  &.is-done {
+    background: var(--ot-success-soft);
+    color: var(--ot-success);
+  }
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.ot-tour-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8125rem;
+    color: var(--ot-muted);
+  }
+  strong {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--ot-heading);
+  }
+}
+
+.ot-tour-list-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ot-line);
+  border-radius: var(--ot-radius-lg);
+  background: var(--ot-field);
+  color: var(--ot-accent-text);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// --- On a phone: a sheet at the bottom, the buttons under the thumb -------------------------------
+
+.ot-tour.is-narrow {
+  .ot-tour-bubble {
+    top: auto !important;
+    right: 0;
+    bottom: 0;
+    left: 0 !important;
+    width: auto;
+    max-width: none;
+    padding: 10px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+    animation-name: ot-tour-up;
+
+    h2 {
+      font-size: 1.1875rem;
+    }
+    p {
+      font-size: 0.9375rem;
+    }
+  }
+  .ot-tour-actions button {
+    height: 48px;
+  }
+  button.ot-tour-close {
+    width: 44px;
+    height: 44px;
+    margin: -12px -12px -12px 0;
+  }
+  .ot-tour-dialog {
+    padding: 24px 20px;
+  }
+}
+
+.ot-tour-handle {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ot-line-field);
+}
+
+@keyframes ot-tour-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(6px * var(--ot-motion)));
+  }
+}
+
+@keyframes ot-tour-up {
+  from {
+    transform: translateY(calc(100% * var(--ot-motion)));
+  }
+}

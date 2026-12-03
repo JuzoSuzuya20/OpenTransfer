@@ -15,6 +15,7 @@
 @use "./styles/skeleton";
 @use "./styles/select";
 @use "./styles/utilities";
+@use "./styles/tour";
 
 
 /*
@@ -83,6 +84,8 @@
   --ot-field-height: 40px;
   --ot-btn-radius: 4px;
   --ot-shadow: 0 8px 24px rgb(22 22 22 / 0.12);
+  // What the guided tour lays over the page around the element it shows (components/GuidedTour.vue)
+  --ot-tour-veil: rgb(22 22 22 / 0.55);
 }
 
 // The dark tokens: when the system is dark and nobody chose light, or when someone chose dark
@@ -131,6 +134,7 @@
   --ot-danger-text: #ff9c9c;
 
   --ot-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  --ot-tour-veil: rgb(6 6 12 / 0.72);
 }
 
 @media (prefers-color-scheme: dark) {

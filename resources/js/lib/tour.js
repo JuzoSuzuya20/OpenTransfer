@@ -5,8 +5,9 @@
 // Below this width the bubble becomes a sheet at the bottom of the screen (the threshold of the
 // send page, styles/_uploader.scss)
 export const NARROW_WIDTH = 600
-// After a change of page, how long a step waits for its element before it is skipped
-export const TARGET_WAIT_MS = 800
+// After a change of page, how long a step waits for its element before it is skipped: the page
+// itself may still be on its way (its code is fetched the first time it opens)
+export const TARGET_WAIT_MS = 2000
 
 // Offered by itself once, to a member who never saw it: not before the profile is known, not to an
 // admin (who starts it from the profile), not to the guest of a file request, not over a password

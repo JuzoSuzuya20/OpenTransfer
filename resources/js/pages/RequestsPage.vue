@@ -169,7 +169,7 @@ const isNew = (share) => Date.now() - new Date(share.created_at).getTime() < 2 *
   <div class="page requests">
     <PageHead :title="t('nav.file_requests')" :description="t('requests.description')" />
 
-    <form class="ot-card requests-ask" aria-labelledby="h-request" @submit.prevent="sendInvite">
+    <form class="ot-card requests-ask" aria-labelledby="h-request" data-tour="requests" @submit.prevent="sendInvite">
       <div class="requests-ask-head">
         <h2 class="ot-card-title" id="h-request">{{ t('requests.title_new') }}</h2>
         <div class="ot-segmented" role="tablist" :aria-label="t('requests.mode_label')">

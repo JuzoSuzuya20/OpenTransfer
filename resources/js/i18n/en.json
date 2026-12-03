@@ -1236,5 +1236,65 @@
   "toast": {
     "region": "Notifications",
     "close": "Close the notification"
+  },
+  "tour": {
+    "welcome": {
+      "title": "Welcome to {name}",
+      "text": "In one minute, we show you the essentials to get started.",
+      "send_title": "Send files",
+      "send_text": "to one or more people, by link or by e-mail",
+      "ask_title": "Request files",
+      "ask_text": "from someone who has no account",
+      "find_title": "Find your shares",
+      "find_text": "copy them again, extend them, delete them",
+      "start": "Start the tour",
+      "later": "You can see it again whenever you like from My profile."
+    },
+    "skip": "Skip the tour",
+    "close": "Close the tour",
+    "next": "Next",
+    "previous": "Back",
+    "counter": "Step {number} of {total}",
+    "announce": "Step {number} of {total}: {title}",
+    "files": {
+      "title": "Add your files",
+      "text": "Drag your files here from your computer, or click “Browse” to choose them. You can add several, and even a whole folder.",
+      "text_touch": "Tap “Browse” to choose your files or photos. You can add several at once."
+    },
+    "access": {
+      "title": "Choose how long, and who receives it",
+      "text": "Choose how long the link works. Click “Send by e-mail” and type the person's address: they will receive the link directly. You can also add a password."
+    },
+    "create": {
+      "title": "Create the link",
+      "text": "When everything is ready, click here. Your files are uploaded and you get a link to copy; your recipients receive it by e-mail."
+    },
+    "requests": {
+      "title": "Request files from someone",
+      "text": "Waiting for documents from someone who has no account? Enter their address here: they receive a link, drop their files, and you find them in My shares."
+    },
+    "shares": {
+      "title": "Find your shares",
+      "text": "Everything you send or receive ends up here. For each share, you can copy the link again, see whether it was downloaded, extend it or delete it."
+    },
+    "end": {
+      "title": "That's it!",
+      "text": "You know the essentials: sending files, requesting them, and finding your shares.",
+      "text_no_requests": "You know the essentials: sending files and finding your shares.",
+      "hint": "To see this tour again later: My profile › Guided tour.",
+      "restart": "Start over",
+      "finish": "Finish"
+    },
+    "toast": {
+      "skipped": "Tour skipped. You'll find it in My profile.",
+      "finished": "Tour finished. Enjoy!",
+      "restart": "Restart"
+    },
+    "profile": {
+      "title": "Guided tour",
+      "text": "See again in one minute how to send files, request them, and find your shares.",
+      "text_no_requests": "See again in one minute how to send files and find your shares.",
+      "button": "See the tour again"
+    }
   }
 }

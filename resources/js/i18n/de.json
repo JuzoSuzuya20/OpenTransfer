@@ -1236,5 +1236,65 @@
   "toast": {
     "region": "Benachrichtigungen",
     "close": "Benachrichtigung schließen"
+  },
+  "tour": {
+    "welcome": {
+      "title": "Willkommen bei {name}",
+      "text": "In einer Minute zeigen wir Ihnen das Wichtigste für den Einstieg.",
+      "send_title": "Dateien senden",
+      "send_text": "an eine oder mehrere Personen, per Link oder per E-Mail",
+      "ask_title": "Dateien anfordern",
+      "ask_text": "bei jemandem ohne Konto",
+      "find_title": "Ihre Freigaben wiederfinden",
+      "find_text": "erneut kopieren, verlängern, löschen",
+      "start": "Rundgang starten",
+      "later": "Sie können ihn jederzeit unter Mein Profil erneut ansehen."
+    },
+    "skip": "Rundgang überspringen",
+    "close": "Rundgang schließen",
+    "next": "Weiter",
+    "previous": "Zurück",
+    "counter": "Schritt {number} von {total}",
+    "announce": "Schritt {number} von {total}: {title}",
+    "files": {
+      "title": "Dateien hinzufügen",
+      "text": "Ziehen Sie Ihre Dateien von Ihrem Computer hierher oder klicken Sie auf „Durchsuchen“, um sie auszuwählen. Sie können mehrere hinzufügen, sogar einen ganzen Ordner.",
+      "text_touch": "Tippen Sie auf „Durchsuchen“, um Ihre Dateien oder Fotos auszuwählen. Sie können mehrere auf einmal hinzufügen."
+    },
+    "access": {
+      "title": "Dauer und Empfänger wählen",
+      "text": "Legen Sie fest, wie lange der Link gültig ist. Klicken Sie auf „Per E-Mail senden“ und geben Sie die Adresse der Person ein: Sie erhält den Link direkt. Sie können auch ein Passwort hinzufügen."
+    },
+    "create": {
+      "title": "Link erstellen",
+      "text": "Wenn alles bereit ist, klicken Sie hier. Ihre Dateien werden hochgeladen und Sie erhalten einen Link zum Kopieren; Ihre Empfänger erhalten ihn per E-Mail."
+    },
+    "requests": {
+      "title": "Dateien bei jemandem anfordern",
+      "text": "Sie erwarten Dokumente von jemandem ohne Konto? Geben Sie hier die Adresse ein: Die Person erhält einen Link, lädt ihre Dateien hoch, und Sie finden sie unter Meine Freigaben."
+    },
+    "shares": {
+      "title": "Ihre Freigaben wiederfinden",
+      "text": "Alles, was Sie senden oder empfangen, landet hier. Für jede Freigabe können Sie den Link erneut kopieren, sehen, ob sie heruntergeladen wurde, sie verlängern oder löschen."
+    },
+    "end": {
+      "title": "Das war's!",
+      "text": "Sie kennen das Wichtigste: Dateien senden, anfordern und Ihre Freigaben wiederfinden.",
+      "text_no_requests": "Sie kennen das Wichtigste: Dateien senden und Ihre Freigaben wiederfinden.",
+      "hint": "Um diesen Rundgang später erneut anzusehen: Mein Profil › Rundgang.",
+      "restart": "Von vorne beginnen",
+      "finish": "Fertig"
+    },
+    "toast": {
+      "skipped": "Rundgang übersprungen. Sie finden ihn unter Mein Profil.",
+      "finished": "Rundgang beendet. Viel Erfolg!",
+      "restart": "Neu starten"
+    },
+    "profile": {
+      "title": "Rundgang",
+      "text": "Sehen Sie in einer Minute noch einmal, wie Sie Dateien senden, anfordern und Ihre Freigaben wiederfinden.",
+      "text_no_requests": "Sehen Sie in einer Minute noch einmal, wie Sie Dateien senden und Ihre Freigaben wiederfinden.",
+      "button": "Rundgang ansehen"
+    }
   }
 }
