@@ -1,0 +1,142 @@
+// The guided tour (components/GuidedTour.vue): who is offered it, its steps, where its bubble goes,
+// and how it moves from one step (and one page) to the next. No browser here: pages, targets and
+// time are played by small fakes.
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { shouldOfferTour, tourSteps, stepCounter, canGoBack, placeBubble, createTourRun } from '../../resources/js/lib/tour.js'
+
+test('a member who never saw it is offered the tour', () => {
+  assert.equal(shouldOfferTour({ profile: { tour_seen_at: null }, admin: false, guest: false, mustChangePassword: false }), true)
+})
+
+test('nobody else is offered it', () => {
+  const base = { profile: { tour_seen_at: null }, admin: false, guest: false, mustChangePassword: false }
+  assert.equal(shouldOfferTour({ ...base, profile: null }), false)
+  assert.equal(shouldOfferTour({ ...base, profile: { tour_seen_at: '2026-12-03T09:00:00Z' } }), false)
+  assert.equal(shouldOfferTour({ ...base, admin: true }), false)
+  assert.equal(shouldOfferTour({ ...base, guest: true }), false)
+  assert.equal(shouldOfferTour({ ...base, mustChangePassword: true }), false)
+})
+
+test('the steps, with and without file requests', () => {
+  assert.deepEqual(tourSteps({ fileRequests: true }).map((s) => s.id), ['welcome', 'files', 'access', 'create', 'requests', 'shares', 'end'])
+  assert.deepEqual(tourSteps({ fileRequests: false }).map((s) => s.id), ['welcome', 'files', 'access', 'create', 'shares', 'end'])
+  const byId = Object.fromEntries(tourSteps({ fileRequests: true }).map((s) => [s.id, s]))
+  assert.deepEqual(byId.welcome, { id: 'welcome', path: null, target: null, tab: null })
+  assert.deepEqual(byId.files, { id: 'files', path: '/', target: 'files', tab: null })
+  assert.deepEqual(byId.requests, { id: 'requests', path: '/requests', target: 'requests', tab: 'requests' })
+  assert.deepEqual(byId.shares, { id: 'shares', path: '/my-shares', target: 'shares', tab: 'my-shares' })
+  assert.deepEqual(byId.end, { id: 'end', path: null, target: null, tab: null })
+})
+
+test('the counter leaves out the welcome and the end', () => {
+  const steps = tourSteps({ fileRequests: true })
+  assert.equal(stepCounter(steps, 0), null)
+  assert.deepEqual(stepCounter(steps, 1), { number: 1, total: 5 })
+  assert.deepEqual(stepCounter(steps, 5), { number: 5, total: 5 })
+  assert.equal(stepCounter(steps, 6), null)
+  assert.deepEqual(stepCounter(tourSteps({ fileRequests: false }), 4), { number: 4, total: 4 })
+})
+
+test('back only from the second step on', () => {
+  const steps = tourSteps({ fileRequests: true })
+  assert.equal(canGoBack(steps, 1), false)
+  assert.equal(canGoBack(steps, 2), true)
+  assert.equal(canGoBack(steps, 6), false)
+})
+
+const viewport = { width: 1280, height: 800 }
+const bubble = { width: 380, height: 220 }
+
+test('the bubble goes below when it fits, centred on the target', () => {
+  assert.deepEqual(
+    placeBubble({ target: { top: 100, left: 260, width: 760, height: 300 }, bubble, viewport }),
+    { side: 'below', top: 416, left: 450, arrow: 190 })
+})
+
+test('above when below is too short, right when neither fits', () => {
+  assert.equal(placeBubble({ target: { top: 550, left: 260, width: 760, height: 52 }, bubble, viewport }).side, 'above')
+  assert.equal(placeBubble({ target: { top: 180, left: 48, width: 560, height: 470 }, bubble, viewport }).side, 'right')
+})
+
+test('a window narrower than the bubble keeps it on screen', () => {
+  const place = placeBubble({ target: { top: 100, left: 0, width: 300, height: 100 }, bubble, viewport: { width: 320, height: 800 } })
+  assert.equal(place.left, 16)
+  assert.ok(place.top >= 16)
+})
+
+// The pages and the targets: every target is there unless listed as missing, after `delay` ms
+const fakes = ({ missing = [], delay = 0 } = {}) => {
+  const paths = []
+  const ends = []
+  return {
+    paths,
+    ends,
+    go: (path) => paths.push(path),
+    waitForTarget: (id) => new Promise((resolve) => setTimeout(() => resolve(missing.includes(id) ? null : { id }), delay)),
+    onEnd: (how) => ends.push(how)
+  }
+}
+
+test('goes through every step and ends finished', async () => {
+  const f = fakes()
+  const run = createTourRun({ steps: tourSteps({ fileRequests: true }), ...f })
+  await run.start(0)
+  assert.equal(run.state.index, 0)
+  for (let i = 0; i < 6; i++) await run.next()
+  assert.equal(run.state.index, 6)
+  assert.deepEqual(f.paths, ['/', '/', '/', '/requests', '/my-shares'])
+  await run.next()
+  assert.deepEqual(f.ends, ['finished'])
+  assert.equal(run.state.active, false)
+})
+
+test('a step whose target never comes is skipped, in the direction of travel', async () => {
+  const f = fakes({ missing: ['requests'] })
+  const run = createTourRun({ steps: tourSteps({ fileRequests: true }), ...f })
+  await run.start(3)
+  await run.next()
+  assert.equal(run.state.index, 5)
+  await run.previous()
+  assert.equal(run.state.index, 3)
+  assert.deepEqual(f.ends, [])
+})
+
+test('a second next while moving is ignored', async () => {
+  const f = fakes({ delay: 20 })
+  const run = createTourRun({ steps: tourSteps({ fileRequests: true }), ...f })
+  await run.start(1)
+  await Promise.all([run.next(), run.next()])
+  assert.equal(run.state.index, 2)
+})
+
+test('ending while a page loads keeps the tour closed', async () => {
+  const f = fakes({ delay: 20 })
+  const run = createTourRun({ steps: tourSteps({ fileRequests: true }), ...f })
+  await run.start(1)
+  const moving = run.next()
+  run.end('skipped')
+  await moving
+  assert.equal(run.state.active, false)
+  assert.equal(run.state.index, -1)
+  assert.deepEqual(f.ends, ['skipped'])
+})
+
+test('ending twice calls onEnd once', async () => {
+  const f = fakes()
+  const run = createTourRun({ steps: tourSteps({ fileRequests: true }), ...f })
+  await run.start(0)
+  run.end('skipped')
+  run.end('finished')
+  assert.deepEqual(f.ends, ['skipped'])
+})
+
+test('start(1) skips the welcome', async () => {
+  const f = fakes()
+  const run = createTourRun({ steps: tourSteps({ fileRequests: true }), ...f })
+  await run.start(1)
+  assert.equal(run.state.index, 1)
+  assert.equal(run.state.active, true)
+  assert.deepEqual(f.paths, ['/'])
+  assert.deepEqual(run.state.element, { id: 'files' })
+})
