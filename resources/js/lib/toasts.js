@@ -52,7 +52,8 @@ export const createToasts = ({
     }
   }
 
-  const show = (type, message, { timeout } = {}) => {
+  // An action (optional): { label, run }, a button on the toast; act(id) runs it once and closes it
+  const show = (type, message, { timeout, action } = {}) => {
     const kind = TYPES.includes(type) ? type : 'info'
     const text = String(message ?? '')
     const time = Number.isFinite(timeout) ? timeout : DURATIONS[kind]
@@ -63,11 +64,12 @@ export const createToasts = ({
       same.count++
       same.timeout = time
       same.remaining = time
+      same.action = action ?? null
       run(same)
       return same.id
     }
 
-    items.push({ id: nextId++, type: kind, message: text, count: 1, timeout: time, remaining: time, startedAt: now() })
+    items.push({ id: nextId++, type: kind, message: text, action: action ?? null, count: 1, timeout: time, remaining: time, startedAt: now() })
     while (items.length > max) dismiss(items[0].id)
     run(items[items.length - 1])
     return items[items.length - 1].id
@@ -88,6 +90,12 @@ export const createToasts = ({
     paused = false
     for (const toast of items) run(toast)
   }
+  const act = (id) => {
+    const toast = items.find((item) => item.id === id)
+    if (!toast) return
+    dismiss(id)
+    toast.action?.run()
+  }
   const clear = () => {
     for (const toast of [...items]) dismiss(toast.id)
   }
@@ -97,6 +105,7 @@ export const createToasts = ({
     live,
     show,
     dismiss,
+    act,
     pause,
     resume,
     clear,

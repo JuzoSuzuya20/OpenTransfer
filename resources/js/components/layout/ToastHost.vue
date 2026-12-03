@@ -39,6 +39,9 @@ const onFocusOut = (event) => {
               {{ toast.message }}
               <span v-if="toast.count > 1" :key="toast.count" class="ot-toast-count">×{{ toast.count }}</span>
             </p>
+            <button v-if="toast.action" type="button" class="ot-toast-action" @click="toasts.act(toast.id)">
+              {{ toast.action.label }}
+            </button>
             <button type="button" class="ot-toast-close" :aria-label="t('toast.close')" @click="toasts.dismiss(toast.id)">
               <X aria-hidden="true" />
             </button>

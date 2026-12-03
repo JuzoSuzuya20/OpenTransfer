@@ -50,7 +50,10 @@
 .ot-toast-card {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  // The icon, the text, then an action when there is one and the close, each in a column of its own
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
   align-items: start;
   gap: 12px;
   min-height: 0;
@@ -139,6 +142,26 @@
   svg {
     width: 16px;
     height: 16px;
+  }
+}
+
+// What the toast offers to do (lib/toasts: action), a text button before the close
+.ot-toast-action {
+  flex: none;
+  min-height: 36px;
+  margin: -4px 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ot-radius-sm);
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ot-accent-text);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ot-raised);
+    color: var(--ot-accent-text-hover);
   }
 }
 

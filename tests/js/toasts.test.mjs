@@ -132,3 +132,23 @@ test('an error is read without reading the last confirmation again', () => {
   assert.equal(toasts.live.politeSeq, polite)
   assert.equal(toasts.live.assertiveSeq, 1)
 })
+
+test('a toast may carry an action, run once then dismissed', () => {
+  const { toasts } = setup()
+  let runs = 0
+  const id = toasts.info('Visite passée', { action: { label: 'Relancer', run: () => runs++ } })
+  assert.equal(toasts.items[0].action.label, 'Relancer')
+
+  toasts.act(id)
+  assert.equal(runs, 1)
+  assert.equal(toasts.items.length, 0)
+
+  toasts.act(id)
+  assert.equal(runs, 1, 'gone: nothing left to run')
+})
+
+test('a toast without action has none', () => {
+  const { toasts } = setup()
+  toasts.info('Saved')
+  assert.equal(toasts.items[0].action, null)
+})
