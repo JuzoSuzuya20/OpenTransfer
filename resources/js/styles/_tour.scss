@@ -25,15 +25,6 @@
   stroke-width: 3;
 }
 
-// The holes and their rings follow the element as the page scrolls; no glide when motion is reduced
-.ot-tour-veil rect {
-  transition:
-    x calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out),
-    y calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out),
-    width calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out),
-    height calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out);
-}
-
 // --- What every box of the tour shares ---------------------------------------------------------
 
 .ot-tour-bubble,
@@ -63,12 +54,19 @@
 
 .ot-tour-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 6px;
 
+  // A long label (German, Dutch) goes to two lines rather than out of the box
   button {
+    height: auto;
+    min-height: var(--ot-control);
     margin: 0;
+    padding-block: 8px;
+    white-space: normal;
+    text-align: center;
   }
   // The skip stays on the left, the moves on the right
   .ot-tour-skip {
@@ -80,7 +78,7 @@
 
   &.is-wide button {
     flex: 1;
-    height: 44px;
+    min-height: 44px;
   }
 }
 
@@ -99,6 +97,11 @@
   padding: 20px;
   border-radius: var(--ot-radius-lg);
   animation: ot-tour-in calc(var(--ot-dur-slow) * var(--ot-motion)) var(--ot-ease-out);
+
+  // Its first frame, before it knows where its element is
+  &.is-placing {
+    visibility: hidden;
+  }
 }
 
 .ot-tour-arrow {
@@ -190,19 +193,20 @@ button.ot-tour-close {
 
 // --- The welcome and the end, in the middle -------------------------------------------------------
 
+// Centred by its margins, so a window taller than the screen (a phone on its side) scrolls from
+// its top instead of losing it
 .ot-tour-center {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 16px;
-  overflow-y: auto;
+  overflow: auto;
 }
 
 .ot-tour-dialog {
   width: 500px;
   max-width: 100%;
+  margin: auto;
   gap: 18px;
   padding: 32px;
   border-radius: 12px;
@@ -306,7 +310,24 @@ button.ot-tour-close {
     }
   }
   .ot-tour-actions button {
-    height: 48px;
+    flex: 1;
+    min-height: 48px;
+  }
+  // The moves side by side under the thumb, the skip on a line of its own below them
+  .ot-tour-actions .ot-tour-skip {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+  // The welcome and the end: one button per line, the main one first
+  .ot-tour-actions.is-wide {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    button {
+      flex: none;
+      width: 100%;
+    }
   }
   button.ot-tour-close {
     width: 44px;

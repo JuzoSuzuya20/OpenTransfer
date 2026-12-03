@@ -953,7 +953,7 @@ const filesByDirectory = computed(() => {
       </div>
 
       <template v-else>
-        <section class="ot-card send-files" :class="{ 'has-files': rows.length > 0 }" aria-labelledby="h-files" :data-tour="compact ? null : 'files'">
+        <section class="ot-card send-files" :class="{ 'has-files': rows.length > 0 }" aria-labelledby="h-files">
           <h2 class="ot-card-title" id="h-files">
             <template v-if="rows.length > 0">
               {{ $t('send.total', { count: uploadBasket.length, size: niceFileSize(totalSize), max: niceFileSize(maxShareSize) }) }}
@@ -1003,6 +1003,7 @@ const filesByDirectory = computed(() => {
           <!-- Big while nothing is chosen, a line under the files afterwards -->
           <div
             class="dropzone"
+            :data-tour="compact ? null : 'files'"
             :class="{ 'is-compact': rows.length > 0 || compact }"
             @drop="handleDrop"
             @dragenter="handleDragOver"
@@ -1066,19 +1067,19 @@ const filesByDirectory = computed(() => {
           </button>
         </section>
 
-        <section class="ot-card send-access" v-if="!compact && !isDrop" aria-labelledby="h-access" data-tour="access">
+        <section class="ot-card send-access" v-if="!compact && !isDrop" aria-labelledby="h-access">
           <h2 class="ot-card-title" id="h-access">{{ $t('uploader.access_title') }}</h2>
           <div class="send-chips">
-            <button type="button" class="send-chip" :class="{ 'is-open': openOption === 'expiry' }" :aria-expanded="openOption === 'expiry'" aria-controls="send-opt-expiry" @click="toggleOption('expiry')">
+            <button type="button" class="send-chip" data-tour="expiry" :class="{ 'is-open': openOption === 'expiry' }" :aria-expanded="openOption === 'expiry'" aria-controls="send-opt-expiry" @click="toggleOption('expiry')">
               <Clock aria-hidden="true" />{{ expiryLabel }}<ChevronDown class="send-chip-chevron" aria-hidden="true" />
             </button>
-            <button v-if="!store.isGuest()" type="button" class="send-chip" :class="{ 'is-open': openOption === 'downloads', 'is-set': downloadLimit }" :aria-expanded="openOption === 'downloads'" aria-controls="send-opt-downloads" @click="toggleOption('downloads')">
+            <button v-if="!store.isGuest()" type="button" class="send-chip" data-tour="downloads" :class="{ 'is-open': openOption === 'downloads', 'is-set': downloadLimit }" :aria-expanded="openOption === 'downloads'" aria-controls="send-opt-downloads" @click="toggleOption('downloads')">
               <HardDriveDownload aria-hidden="true" />{{ downloadsLabel }}<ChevronDown class="send-chip-chevron" aria-hidden="true" />
             </button>
-            <button type="button" class="send-chip" :class="{ 'is-open': openOption === 'password', 'is-set': sharePasswordInput }" :aria-expanded="openOption === 'password'" aria-controls="send-opt-password" @click="toggleOption('password')">
+            <button type="button" class="send-chip" data-tour="password" :class="{ 'is-open': openOption === 'password', 'is-set': sharePasswordInput }" :aria-expanded="openOption === 'password'" aria-controls="send-opt-password" @click="toggleOption('password')">
               <Lock aria-hidden="true" />{{ passwordLabel }}<ChevronDown class="send-chip-chevron" aria-hidden="true" />
             </button>
-            <button v-if="!store.isGuest()" type="button" class="send-chip" :class="{ 'is-open': openOption === 'recipients', 'is-set': recipients.length }" :aria-expanded="openOption === 'recipients'" aria-controls="send-opt-recipients" @click="toggleOption('recipients')">
+            <button v-if="!store.isGuest()" type="button" class="send-chip" data-tour="recipients" :class="{ 'is-open': openOption === 'recipients', 'is-set': recipients.length }" :aria-expanded="openOption === 'recipients'" aria-controls="send-opt-recipients" @click="toggleOption('recipients')">
               <Mail aria-hidden="true" />{{ recipientsLabel }}<ChevronDown class="send-chip-chevron" aria-hidden="true" />
             </button>
           </div>

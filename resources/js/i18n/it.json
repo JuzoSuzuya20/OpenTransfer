@@ -1240,7 +1240,7 @@
   "tour": {
     "welcome": {
       "title": "Benvenuto su {name}",
-      "text": "In un minuto ti mostriamo l'essenziale per iniziare.",
+      "text": "In pochi minuti ti mostriamo l'essenziale per iniziare.",
       "send_title": "Inviare file",
       "send_text": "a una o più persone, tramite link o e-mail",
       "ask_title": "Richiedere file",
@@ -1261,9 +1261,21 @@
       "text": "Trascina qui i tuoi file dal computer, oppure fai clic su «Sfoglia» per sceglierli. Puoi aggiungerne più di uno, anche un'intera cartella.",
       "text_touch": "Tocca «Sfoglia» per scegliere i tuoi file o le tue foto. Puoi aggiungerne più di uno alla volta."
     },
-    "access": {
-      "title": "Scegli la durata e i destinatari",
-      "text": "Scegli per quanto tempo funziona il link. Fai clic su «Invia per e-mail» e digita l'indirizzo della persona: riceverà il link direttamente. Puoi anche aggiungere una password."
+    "expiry": {
+      "title": "Scegli per quanto tempo funziona il link",
+      "text": "Il link funziona solo per un certo tempo. Fai clic qui per scegliere quanti giorni, settimane o mesi: dopo, nessuno potrà più scaricare i tuoi file."
+    },
+    "downloads": {
+      "title": "Limita i download",
+      "text": "Qui puoi limitare il numero di download: dopo l'ultimo, il link non funziona più. Senza limite, chiunque può scaricare quante volte vuole finché il link funziona."
+    },
+    "password": {
+      "title": "Proteggili con una password",
+      "text": "Per documenti riservati, aggiungi una password. Comunicala alla persona con un mezzo diverso dal link, per telefono ad esempio."
+    },
+    "recipients": {
+      "title": "Invia il link per e-mail",
+      "text": "Fai clic qui e digita l'indirizzo di ogni persona, poi Invio: riceveranno il link per e-mail. Senza destinatari ottieni semplicemente un link da copiare."
     },
     "create": {
       "title": "Crea il link",
@@ -1271,11 +1283,35 @@
     },
     "requests": {
       "title": "Richiedi file a qualcuno",
-      "text": "Aspetti documenti da qualcuno che non ha un account? Inserisci qui il suo indirizzo: riceve un link, deposita i suoi file e li ritrovi in Le mie condivisioni."
+      "text": "Aspetti documenti da qualcuno che non ha un account? Scegli prima come avvisarlo: per e-mail riceve il link direttamente, con un link glielo inoltri tu. Deposita i suoi file senza creare un account."
+    },
+    "requests_waiting": {
+      "title": "Le tue richieste in attesa",
+      "text": "Finché la persona non ha inviato nulla, la sua richiesta aspetta qui. Puoi sollecitarla, o annullarla se non ti serve più."
+    },
+    "requests_received": {
+      "title": "I file ricevuti",
+      "text": "Quando la persona ha depositato i suoi file, compaiono qui e anche in Le mie condivisioni."
+    },
+    "shares_filters": {
+      "title": "Ritrova le tue condivisioni",
+      "text": "Tutto ciò che invii o ricevi arriva in Le mie condivisioni. Questi pulsanti ordinano l'elenco: tutte le condivisioni, quelle ancora aperte o quelle scadute."
     },
     "shares": {
-      "title": "Ritrova le tue condivisioni",
-      "text": "Tutto ciò che invii o ricevi finisce qui. Per ogni condivisione puoi ricopiare il link, vedere se è stata scaricata, prolungarla o eliminarla."
+      "title": "Gestisci ogni condivisione",
+      "text": "Ogni condivisione compare qui con i suoi pulsanti: ricopiare il link, vedere quante volte è stata scaricata, prolungarla o eliminarla."
+    },
+    "new_share": {
+      "title": "Un invio rapido, da ovunque",
+      "text": "Questo pulsante apre una piccola finestra per inviare file senza lasciare la pagina in cui sei."
+    },
+    "search": {
+      "title": "Cerca una pagina",
+      "text": "Digita qui qualche lettera, o premi Ctrl+K, per trovare una pagina o un'impostazione senza passare dai menu."
+    },
+    "account": {
+      "title": "Il tuo account",
+      "text": "Il tuo nome apre questo menu: Il mio profilo, dove rivedere questa visita, il tema chiaro o scuro e la disconnessione."
     },
     "end": {
       "title": "È tutto!",
@@ -1292,8 +1328,8 @@
     },
     "profile": {
       "title": "Visita guidata",
-      "text": "Rivedi in un minuto come inviare file, richiederli e ritrovare le tue condivisioni.",
-      "text_no_requests": "Rivedi in un minuto come inviare file e ritrovare le tue condivisioni.",
+      "text": "Rivedi in pochi minuti come inviare file, richiederli e ritrovare le tue condivisioni.",
+      "text_no_requests": "Rivedi in pochi minuti come inviare file e ritrovare le tue condivisioni.",
       "button": "Rivedi la visita"
     }
   }

@@ -7,7 +7,16 @@
 import { ref, reactive, shallowRef, computed, watch, nextTick, inject, onBeforeUnmount } from 'vue'
 import { useTranslate } from '@tolgee/vue'
 import { X, Compass, Send, Inbox, List, Check } from 'lucide-vue-next'
-import { tourSteps, stepCounter, canGoBack, placeBubble, createTourRun, NARROW_WIDTH, TARGET_WAIT_MS } from '../lib/tour'
+import {
+  tourSteps,
+  stepCounter,
+  canGoBack,
+  placeBubble,
+  createTourRun,
+  NARROW_WIDTH,
+  TARGET_WAIT_MS,
+  SAME_PAGE_WAIT_MS
+} from '../lib/tour'
 
 const props = defineProps({
   fileRequests: { type: Boolean, default: false },
@@ -28,7 +37,7 @@ const hole = ref(null)
 const tabHole = ref(null)
 const bubbleSize = reactive({ width: 380, height: 240 })
 let returnFocus = null
-let observer = null
+let navigatedAt = -Infinity
 let frame = 0
 
 const state = computed(() => run.value?.state ?? null)
@@ -62,7 +71,9 @@ const arrowStyle = computed(() => {
 // --- Finding and following the elements -------------------------------------------------------
 
 const go = (path) => {
-  if (window.location.pathname !== path) navigate(path)
+  if (window.location.pathname === path) return
+  navigatedAt = performance.now()
+  navigate(path)
 }
 
 const findTarget = (id) => {
@@ -72,58 +83,81 @@ const findTarget = (id) => {
   return box.width > 0 && box.height > 0 ? element : null
 }
 
+// A page opens with its blocks rising into place (styles/_motion.scss): an element is measured
+// once the animations of its own and of its parents are over, or after a second at most
+const settled = (element) => {
+  const running = []
+  for (let node = element; node && node !== document.body; node = node.parentElement) {
+    for (const animation of node.getAnimations?.() ?? []) {
+      if (animation.playState === 'running' || animation.playState === 'pending') running.push(animation)
+    }
+  }
+  if (running.length === 0) return Promise.resolve()
+  return Promise.race([
+    Promise.all(running.map((animation) => animation.finished.catch(() => {}))),
+    new Promise((resolve) => setTimeout(resolve, 1000))
+  ])
+}
+
 const waitForTarget = (id) =>
   new Promise((resolve) => {
     const started = performance.now()
+    // After a change of page the page may still be on its way; on the same page, it is there or not
+    const limit = started - navigatedAt < TARGET_WAIT_MS ? TARGET_WAIT_MS : SAME_PAGE_WAIT_MS
     const look = () => {
       const element = findTarget(id)
-      if (element) return resolve(element)
-      if (performance.now() - started >= TARGET_WAIT_MS) return resolve(null)
+      if (element) {
+        settled(element).then(() => resolve(element.isConnected ? element : null))
+        return
+      }
+      if (performance.now() - started >= limit) return resolve(null)
       requestAnimationFrame(look)
     }
     look()
   })
 
 const padded = (box, by) => ({ top: box.top - by, left: box.left - by, width: box.width + 2 * by, height: box.height + 2 * by })
+const sameBox = (a, b) =>
+  a === b || (a && b && a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height)
 
 const measure = () => {
-  viewport.width = window.innerWidth
-  viewport.height = window.innerHeight
+  if (viewport.width !== window.innerWidth) viewport.width = window.innerWidth
+  if (viewport.height !== window.innerHeight) viewport.height = window.innerHeight
   const element = step.value?.target ? state.value.element : null
-  hole.value = element?.isConnected ? padded(element.getBoundingClientRect(), 6) : null
+  const nextHole = element?.isConnected ? padded(element.getBoundingClientRect(), 6) : null
+  if (!sameBox(hole.value, nextHole)) hole.value = nextHole
   const tab = step.value?.tab && !narrow.value ? document.querySelector(`[data-tour-tab="${step.value.tab}"]`) : null
-  tabHole.value = tab ? padded(tab.getBoundingClientRect(), 2) : null
+  const nextTab = tab ? padded(tab.getBoundingClientRect(), 2) : null
+  if (!sameBox(tabHole.value, nextTab)) tabHole.value = nextTab
   if (bubble.value) {
-    bubbleSize.width = bubble.value.offsetWidth
-    bubbleSize.height = bubble.value.offsetHeight
+    if (bubbleSize.width !== bubble.value.offsetWidth) bubbleSize.width = bubble.value.offsetWidth
+    if (bubbleSize.height !== bubble.value.offsetHeight) bubbleSize.height = bubble.value.offsetHeight
   }
 }
 
-const remeasure = () => {
+// The hole and the bubble follow their element at every frame while the tour runs: the page may
+// scroll, a block may still move or grow
+const track = () => {
+  measure()
+  frame = requestAnimationFrame(track)
+}
+const stopTracking = () => {
   cancelAnimationFrame(frame)
-  frame = requestAnimationFrame(measure)
+  frame = 0
 }
 
-// The element in view: below the header, and above the sheet on a phone
+// The element in view, with room for its bubble: on a computer the element goes up under the
+// header when the bubble has no room beside it (or the element is not fully visible); on a phone
+// it goes above the sheet
 const bringIntoView = (element) => {
   const box = element.getBoundingClientRect()
   const top = 72
-  const bottom = narrow.value ? window.innerHeight - (bubble.value?.offsetHeight ?? 280) - 16 : window.innerHeight - 16
-  if (box.top >= top && box.bottom <= bottom) return
-  const offset = narrow.value || box.height > bottom - top ? top : top + (bottom - top - box.height) / 2
-  window.scrollTo({ top: window.scrollY + box.top - offset, behavior: reducedMotion() ? 'auto' : 'smooth' })
-}
-
-const listen = () => {
-  window.addEventListener('resize', remeasure)
-  window.addEventListener('scroll', remeasure, { capture: true, passive: true })
-}
-const unlisten = () => {
-  window.removeEventListener('resize', remeasure)
-  window.removeEventListener('scroll', remeasure, { capture: true })
-  observer?.disconnect()
-  observer = null
-  cancelAnimationFrame(frame)
+  const sheet = narrow.value ? (bubble.value?.offsetHeight ?? 280) + 16 : 0
+  const bottom = window.innerHeight - 16 - sheet
+  const visible = box.top >= top && box.bottom <= bottom
+  const crowded = !narrow.value && placeBubble({ target: padded(box, 6), bubble: bubbleSize, viewport }).side === 'over'
+  if (visible && !crowded) return
+  window.scrollTo({ top: window.scrollY + box.top - top, behavior: reducedMotion() ? 'auto' : 'smooth' })
 }
 
 const setInert = (on) => {
@@ -131,14 +165,45 @@ const setInert = (on) => {
   if (app) app.inert = on
 }
 
+// --- The keyboard: Escape leaves, Tab stays within the tour, the shortcuts of the application wait
+
+const onKeydown = (event) => {
+  if (!active.value) return
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    event.stopPropagation()
+    run.value?.dismiss()
+    return
+  }
+  if (event.key === 'Tab') {
+    event.preventDefault()
+    const buttons = [...(root.value?.querySelectorAll('button:not([disabled])') ?? [])]
+    if (buttons.length === 0) return
+    const index = buttons.indexOf(document.activeElement)
+    if (index === -1) {
+      ;(primary.value ?? buttons[0]).focus()
+      return
+    }
+    buttons[(index + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus()
+    return
+  }
+  // Ctrl+K and the menus of the application listen on the document: not under the tour
+  if (!root.value?.contains(event.target)) event.stopPropagation()
+}
+
 // --- The run ----------------------------------------------------------------------------------
 
 const onEnd = (how) => {
-  unlisten()
+  stopTracking()
+  document.removeEventListener('keydown', onKeydown, true)
   setInert(false)
   announcement.value = ''
+  hole.value = null
+  tabHole.value = null
   emit('ended', how)
-  returnFocus?.focus?.({ preventScroll: true })
+  // Back where the person was, or on the page when that element went with the page
+  const back = returnFocus?.isConnected ? returnFocus : document.getElementById('main')
+  back?.focus?.({ preventScroll: true })
   returnFocus = null
 }
 
@@ -148,10 +213,13 @@ const start = async (index = 0) => {
     return
   }
   returnFocus = document.activeElement
+  hole.value = null
+  tabHole.value = null
   steps.value = tourSteps({ fileRequests: props.fileRequests })
   run.value = createTourRun({ steps: steps.value, go, waitForTarget, onEnd, wrap: reactive })
   setInert(true)
-  listen()
+  document.addEventListener('keydown', onKeydown, true)
+  track()
   await run.value.start(index)
 }
 
@@ -160,47 +228,23 @@ const previous = () => run.value?.previous()
 const skip = () => run.value?.end('skipped')
 const again = () => run.value?.start(1)
 
-// Each new step: the element in view, the holes and the bubble measured, the focus on its main
-// button, the step read out
+// Each new step: the bubble measured, the element brought into view with room for it, the focus on
+// its main button, the step read out
 watch([stepId, () => state.value?.index], async () => {
   if (!step.value) return
   const element = step.value.target ? state.value.element : null
-  observer?.disconnect()
-  observer = null
-  await nextTick()
-  if (element) {
-    bringIntoView(element)
-    if (window.ResizeObserver) {
-      observer = new ResizeObserver(remeasure)
-      observer.observe(element)
-    }
-  }
-  measure()
   await nextTick()
   measure()
+  if (element) bringIntoView(element)
   primary.value?.focus({ preventScroll: true })
   announcement.value = counter.value
     ? t.value('tour.announce', { ...counter.value, title: t.value(`tour.${stepId.value}.title`) })
     : ''
 })
 
-// Tab stays within the tour; Escape leaves it, as "Skip the tour" does
-const onKeydown = (event) => {
-  if (event.key === 'Escape') {
-    event.preventDefault()
-    skip()
-    return
-  }
-  if (event.key !== 'Tab') return
-  const buttons = [...(root.value?.querySelectorAll('button:not([disabled])') ?? [])]
-  if (buttons.length === 0) return
-  const index = buttons.indexOf(document.activeElement)
-  event.preventDefault()
-  buttons[(index + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus()
-}
-
 onBeforeUnmount(() => {
-  unlisten()
+  stopTracking()
+  document.removeEventListener('keydown', onKeydown, true)
   setInert(false)
 })
 
@@ -209,7 +253,7 @@ defineExpose({ start })
 
 <template>
   <Teleport to="body">
-    <div v-if="active" ref="root" class="ot-tour" :class="{ 'is-narrow': narrow }" @keydown="onKeydown">
+    <div v-if="active" ref="root" class="ot-tour" :class="{ 'is-narrow': narrow }">
       <svg class="ot-tour-veil" :width="viewport.width" :height="viewport.height" aria-hidden="true">
         <defs>
           <mask id="ot-tour-mask">
@@ -224,11 +268,11 @@ defineExpose({ start })
       </svg>
 
       <div v-if="stepId === 'welcome'" class="ot-tour-center">
-        <section class="ot-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="ot-tour-title">
+        <section class="ot-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="ot-tour-title" aria-describedby="ot-tour-text">
           <span class="ot-tour-badge" aria-hidden="true"><Compass /></span>
           <div class="ot-tour-copy">
             <h2 id="ot-tour-title">{{ t('tour.welcome.title', { name: appName }) }}</h2>
-            <p>{{ t('tour.welcome.text') }}</p>
+            <p id="ot-tour-text">{{ t('tour.welcome.text') }}</p>
           </div>
           <ul class="ot-tour-list">
             <li>
@@ -253,11 +297,11 @@ defineExpose({ start })
       </div>
 
       <div v-else-if="stepId === 'end'" class="ot-tour-center">
-        <section class="ot-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="ot-tour-title">
+        <section class="ot-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="ot-tour-title" aria-describedby="ot-tour-text">
           <span class="ot-tour-badge is-done" aria-hidden="true"><Check /></span>
           <div class="ot-tour-copy">
             <h2 id="ot-tour-title">{{ t('tour.end.title') }}</h2>
-            <p>{{ fileRequests ? t('tour.end.text') : t('tour.end.text_no_requests') }}</p>
+            <p id="ot-tour-text">{{ fileRequests ? t('tour.end.text') : t('tour.end.text_no_requests') }}</p>
             <p class="ot-tour-hint">{{ t('tour.end.hint') }}</p>
           </div>
           <div class="ot-tour-actions is-wide">
@@ -271,13 +315,14 @@ defineExpose({ start })
         v-else-if="stepId"
         ref="bubble"
         class="ot-tour-bubble"
-        :class="placement ? `is-${placement.side}` : ''"
+        :class="[placement ? `is-${placement.side}` : '', { 'is-placing': !narrow && !placement }]"
         :style="bubbleStyle"
         role="dialog"
         aria-modal="true"
         aria-labelledby="ot-tour-title"
+        aria-describedby="ot-tour-text"
       >
-        <span v-if="placement" class="ot-tour-arrow" :style="arrowStyle" aria-hidden="true"></span>
+        <span v-if="placement && placement.side !== 'over'" class="ot-tour-arrow" :style="arrowStyle" aria-hidden="true"></span>
         <span v-if="narrow" class="ot-tour-handle" aria-hidden="true"></span>
         <div class="ot-tour-head">
           <span class="ot-tour-counter">{{ t('tour.counter', counter) }}</span>
@@ -293,7 +338,7 @@ defineExpose({ start })
           </button>
         </div>
         <h2 id="ot-tour-title">{{ t(`tour.${stepId}.title`) }}</h2>
-        <p>{{ stepText }}</p>
+        <p id="ot-tour-text">{{ stepText }}</p>
         <div class="ot-tour-actions">
           <button type="button" class="ghost ot-tour-skip" @click="skip">{{ t('tour.skip') }}</button>
           <button v-if="canBack" type="button" class="secondary" @click="previous">{{ t('tour.previous') }}</button>

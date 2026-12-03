@@ -1240,7 +1240,7 @@
   "tour": {
     "welcome": {
       "title": "Welkom bij {name}",
-      "text": "In één minuut laten we je het belangrijkste zien om aan de slag te gaan.",
+      "text": "In een paar minuten laten we je het belangrijkste zien om aan de slag te gaan.",
       "send_title": "Bestanden versturen",
       "send_text": "naar een of meer personen, via een link of per e-mail",
       "ask_title": "Bestanden opvragen",
@@ -1261,9 +1261,21 @@
       "text": "Sleep je bestanden hierheen vanaf je computer, of klik op “Bladeren” om ze te kiezen. Je kunt er meerdere toevoegen, zelfs een hele map.",
       "text_touch": "Tik op “Bladeren” om je bestanden of foto's te kiezen. Je kunt er meerdere tegelijk toevoegen."
     },
-    "access": {
-      "title": "Kies de duur en de ontvangers",
-      "text": "Kies hoe lang de link werkt. Klik op “Per e-mail versturen” en typ het adres van de persoon: die ontvangt de link direct. Je kunt ook een wachtwoord toevoegen."
+    "expiry": {
+      "title": "Kies hoe lang de link werkt",
+      "text": "De link werkt maar een tijdje. Klik hier om te kiezen hoeveel dagen, weken of maanden: daarna kan niemand je bestanden nog downloaden."
+    },
+    "downloads": {
+      "title": "Beperk de downloads",
+      "text": "Hier kun je het aantal downloads beperken: na de laatste werkt de link niet meer. Zonder limiet kan iedereen zo vaak downloaden als hij wil, zolang de link werkt."
+    },
+    "password": {
+      "title": "Bescherm ze met een wachtwoord",
+      "text": "Voeg voor gevoelige documenten een wachtwoord toe. Geef het de persoon op een andere manier dan de link, bijvoorbeeld telefonisch."
+    },
+    "recipients": {
+      "title": "Verstuur de link per e-mail",
+      "text": "Klik hier en typ het adres van elke persoon, dan Enter: zij krijgen de link per e-mail. Zonder ontvanger krijg je gewoon een link om te kopiëren."
     },
     "create": {
       "title": "Maak de link",
@@ -1271,11 +1283,35 @@
     },
     "requests": {
       "title": "Vraag iemand om bestanden",
-      "text": "Wacht je op documenten van iemand zonder account? Vul hier het adres in: die persoon krijgt een link, uploadt de bestanden, en jij vindt ze terug in Mijn shares."
+      "text": "Wacht je op documenten van iemand zonder account? Kies eerst hoe je die persoon bereikt: per e-mail krijgt die de link direct, via een link geef je hem zelf door. De bestanden worden geüpload zonder account."
+    },
+    "requests_waiting": {
+      "title": "Je openstaande verzoeken",
+      "text": "Zolang de persoon niets heeft gestuurd, wacht het verzoek hier. Je kunt een herinnering sturen, of het annuleren als je het niet meer nodig hebt."
+    },
+    "requests_received": {
+      "title": "De ontvangen bestanden",
+      "text": "Zodra de persoon de bestanden heeft geüpload, verschijnen ze hier en ook in Mijn shares."
+    },
+    "shares_filters": {
+      "title": "Vind je shares terug",
+      "text": "Alles wat je verstuurt of ontvangt, komt in Mijn shares. Deze knoppen sorteren de lijst: al je shares, die nog open zijn, of die verlopen zijn."
     },
     "shares": {
-      "title": "Vind je shares terug",
-      "text": "Alles wat je verstuurt of ontvangt, komt hier terecht. Per share kun je de link opnieuw kopiëren, zien of hij is gedownload, hem verlengen of verwijderen."
+      "title": "Beheer elke share",
+      "text": "Elke share staat hier met zijn knoppen: de link opnieuw kopiëren, zien hoe vaak hij is gedownload, hem verlengen of verwijderen."
+    },
+    "new_share": {
+      "title": "Snel versturen, vanaf elke pagina",
+      "text": "Deze knop opent een klein venster om bestanden te versturen zonder de pagina te verlaten waar je bent."
+    },
+    "search": {
+      "title": "Zoek een pagina",
+      "text": "Typ hier een paar letters, of druk op Ctrl+K, om een pagina of instelling te vinden zonder door de menu's te gaan."
+    },
+    "account": {
+      "title": "Je account",
+      "text": "Je naam opent dit menu: Mijn profiel, waar je deze rondleiding opnieuw kunt bekijken, het lichte of donkere thema, en afmelden."
     },
     "end": {
       "title": "Dat was het!",
@@ -1292,8 +1328,8 @@
     },
     "profile": {
       "title": "Rondleiding",
-      "text": "Bekijk in één minuut opnieuw hoe je bestanden verstuurt, opvraagt en je shares terugvindt.",
-      "text_no_requests": "Bekijk in één minuut opnieuw hoe je bestanden verstuurt en je shares terugvindt.",
+      "text": "Bekijk in een paar minuten opnieuw hoe je bestanden verstuurt, opvraagt en je shares terugvindt.",
+      "text_no_requests": "Bekijk in een paar minuten opnieuw hoe je bestanden verstuurt en je shares terugvindt.",
       "button": "Rondleiding opnieuw bekijken"
     }
   }

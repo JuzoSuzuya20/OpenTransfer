@@ -169,10 +169,10 @@ const isNew = (share) => Date.now() - new Date(share.created_at).getTime() < 2 *
   <div class="page requests">
     <PageHead :title="t('nav.file_requests')" :description="t('requests.description')" />
 
-    <form class="ot-card requests-ask" aria-labelledby="h-request" data-tour="requests" @submit.prevent="sendInvite">
+    <form class="ot-card requests-ask" aria-labelledby="h-request" @submit.prevent="sendInvite">
       <div class="requests-ask-head">
         <h2 class="ot-card-title" id="h-request">{{ t('requests.title_new') }}</h2>
-        <div class="ot-segmented" role="tablist" :aria-label="t('requests.mode_label')">
+        <div class="ot-segmented" role="tablist" :aria-label="t('requests.mode_label')" data-tour="requests">
           <button
             v-for="mode in ['email', 'link']"
             :key="mode"
@@ -249,7 +249,7 @@ const isNew = (share) => Date.now() - new Date(share.created_at).getTime() < 2 *
     </form>
 
     <div class="requests-columns">
-      <section class="ot-card requests-waiting" aria-labelledby="h-waiting">
+      <section class="ot-card requests-waiting" aria-labelledby="h-waiting" data-tour="requests_waiting">
         <div class="requests-card-head">
           <h2 class="ot-card-title" id="h-waiting">{{ t('requests.waiting') }}</h2>
           <span class="ot-pill" v-if="waiting.length">{{ waiting.length }}</span>
@@ -279,7 +279,7 @@ const isNew = (share) => Date.now() - new Date(share.created_at).getTime() < 2 *
         <OtSkeleton v-else variant="rows" :count="2" />
       </section>
 
-      <section class="ot-card requests-received" aria-labelledby="h-received">
+      <section class="ot-card requests-received" aria-labelledby="h-received" data-tour="requests_received">
         <div class="requests-card-head">
           <h2 class="ot-card-title" id="h-received">{{ t('requests.received') }}</h2>
           <span class="requests-total" v-if="received.length">

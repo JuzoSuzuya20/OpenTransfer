@@ -165,10 +165,10 @@ const deletingFraction = computed(() => (deleting.value ? Math.max(0.06, deletin
       </dl>
     </aside>
 
-    <section class="my-shares-list" aria-labelledby="h-list" data-tour="shares">
+    <section class="my-shares-list" aria-labelledby="h-list">
       <div class="list-head">
         <h1 class="ot-page-title" id="h-list">{{ t('nav.my_shares') }}</h1>
-        <div class="ot-segmented" role="tablist" :aria-label="t('shares.filter')">
+        <div class="ot-segmented" role="tablist" :aria-label="t('shares.filter')" data-tour="shares_filters">
           <button
             v-for="key in ['all', 'active', 'expired']"
             :key="key"
@@ -230,6 +230,7 @@ const deletingFraction = computed(() => (deleting.value ? Math.max(0.06, deletin
               :share="share"
               :now="now"
               :deleting="isDeleting(share)"
+              :data-tour="groupIndex === 0 && index === 0 ? 'shares' : null"
               :style="{ '--ot-i': index }"
               @changed="load"
             />
@@ -238,7 +239,7 @@ const deletingFraction = computed(() => (deleting.value ? Math.max(0.06, deletin
       </TransitionGroup>
 
       <OtSkeleton v-if="!loaded" variant="rows" :count="4" />
-      <div class="ot-card share-empty" v-if="loaded && groups.length === 0">
+      <div class="ot-card share-empty" v-if="loaded && groups.length === 0" data-tour="shares">
         <p>{{ filter === 'all' ? t('shares.empty') : t('shares.empty_filter') }}</p>
         <AppLink to="/" class="button-link" v-if="filter === 'all'">{{ t('nav.new_share') }}</AppLink>
       </div>

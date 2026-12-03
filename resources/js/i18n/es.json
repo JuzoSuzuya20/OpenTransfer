@@ -1240,7 +1240,7 @@
   "tour": {
     "welcome": {
       "title": "Bienvenido a {name}",
-      "text": "En un minuto le mostramos lo esencial para empezar.",
+      "text": "En unos minutos le mostramos lo esencial para empezar.",
       "send_title": "Enviar archivos",
       "send_text": "a una o varias personas, por enlace o por correo",
       "ask_title": "Solicitar archivos",
@@ -1261,9 +1261,21 @@
       "text": "Arrastre aquí sus archivos desde su ordenador, o haga clic en «Examinar» para elegirlos. Puede añadir varios, e incluso una carpeta entera.",
       "text_touch": "Toque «Examinar» para elegir sus archivos o fotos. Puede añadir varios a la vez."
     },
-    "access": {
-      "title": "Elija la duración y los destinatarios",
-      "text": "Elija cuánto tiempo funciona el enlace. Haga clic en «Enviar por correo» y escriba la dirección de la persona: recibirá el enlace directamente. También puede añadir una contraseña."
+    "expiry": {
+      "title": "Elija cuánto tiempo funciona el enlace",
+      "text": "El enlace solo funciona un tiempo. Haga clic aquí para elegir cuántos días, semanas o meses: pasado ese plazo, nadie podrá descargar sus archivos."
+    },
+    "downloads": {
+      "title": "Limite las descargas",
+      "text": "Aquí puede limitar el número de descargas: tras la última, el enlace deja de funcionar. Sin límite, cualquiera puede descargar tantas veces como quiera mientras el enlace funcione."
+    },
+    "password": {
+      "title": "Protéjalos con una contraseña",
+      "text": "Para documentos sensibles, añada una contraseña. Comuníquesela a la persona por otro medio que el enlace, por teléfono por ejemplo."
+    },
+    "recipients": {
+      "title": "Envíe el enlace por correo",
+      "text": "Haga clic aquí y escriba la dirección de cada persona, luego Intro: recibirán el enlace por correo. Sin destinatario, obtendrá simplemente un enlace para copiar."
     },
     "create": {
       "title": "Cree el enlace",
@@ -1271,11 +1283,35 @@
     },
     "requests": {
       "title": "Solicite archivos a alguien",
-      "text": "¿Espera documentos de alguien que no tiene cuenta? Indique aquí su dirección: recibe un enlace, deposita sus archivos y usted los encuentra en Mis envíos."
+      "text": "¿Espera documentos de alguien que no tiene cuenta? Elija primero cómo avisarle: por correo, recibe el enlace directamente; por enlace, usted se lo transmite. Deposita sus archivos sin crear una cuenta."
+    },
+    "requests_waiting": {
+      "title": "Sus solicitudes pendientes",
+      "text": "Mientras la persona no haya enviado nada, su solicitud espera aquí. Puede recordársela, o cancelarla si ya no la necesita."
+    },
+    "requests_received": {
+      "title": "Los archivos recibidos",
+      "text": "Cuando la persona haya depositado sus archivos, aparecerán aquí y también en Mis envíos."
+    },
+    "shares_filters": {
+      "title": "Encuentre sus envíos",
+      "text": "Todo lo que envía o recibe llega a Mis envíos. Estos botones ordenan la lista: todos sus envíos, los que siguen abiertos o los que han caducado."
     },
     "shares": {
-      "title": "Encuentre sus envíos",
-      "text": "Todo lo que envía o recibe aparece aquí. Para cada envío puede copiar de nuevo el enlace, ver si se ha descargado, prolongarlo o eliminarlo."
+      "title": "Gestione cada envío",
+      "text": "Cada envío aparece aquí con sus botones: copiar de nuevo el enlace, ver cuántas veces se ha descargado, prolongarlo o eliminarlo."
+    },
+    "new_share": {
+      "title": "Un envío rápido, desde cualquier página",
+      "text": "Este botón abre una pequeña ventana para enviar archivos sin salir de la página en la que está."
+    },
+    "search": {
+      "title": "Busque una página",
+      "text": "Escriba aquí unas letras, o pulse Ctrl+K, para encontrar una página o un ajuste sin recorrer los menús."
+    },
+    "account": {
+      "title": "Su cuenta",
+      "text": "Su nombre abre este menú: Mi perfil, donde puede volver a ver esta visita, el tema claro u oscuro y el cierre de sesión."
     },
     "end": {
       "title": "¡Eso es todo!",
@@ -1292,8 +1328,8 @@
     },
     "profile": {
       "title": "Visita guiada",
-      "text": "Vea de nuevo en un minuto cómo enviar archivos, solicitarlos y encontrar sus envíos.",
-      "text_no_requests": "Vea de nuevo en un minuto cómo enviar archivos y encontrar sus envíos.",
+      "text": "Vea de nuevo en unos minutos cómo enviar archivos, solicitarlos y encontrar sus envíos.",
+      "text_no_requests": "Vea de nuevo en unos minutos cómo enviar archivos y encontrar sus envíos.",
       "button": "Ver la visita de nuevo"
     }
   }

@@ -1240,7 +1240,7 @@
   "tour": {
     "welcome": {
       "title": "Bienvenue sur {name}",
-      "text": "En une minute, on vous montre l'essentiel pour vous en servir.",
+      "text": "En quelques minutes, on vous montre l'essentiel pour vous en servir.",
       "send_title": "Envoyer des fichiers",
       "send_text": "à une ou plusieurs personnes, par lien ou par e-mail",
       "ask_title": "Demander des fichiers",
@@ -1261,9 +1261,21 @@
       "text": "Faites glisser vos fichiers ici depuis votre ordinateur, ou cliquez sur « Parcourir » pour les choisir. Vous pouvez en mettre plusieurs, et même un dossier entier.",
       "text_touch": "Touchez « Parcourir » pour choisir vos fichiers ou vos photos. Vous pouvez en mettre plusieurs d'un coup."
     },
-    "access": {
-      "title": "Choisissez la durée et les destinataires",
-      "text": "Choisissez combien de temps le lien marche. Cliquez sur « Envoyer par e-mail » et tapez l'adresse de la personne : elle recevra le lien directement. Vous pouvez aussi ajouter un mot de passe."
+    "expiry": {
+      "title": "Choisissez combien de temps le lien marche",
+      "text": "Le lien ne marche qu'un temps. Cliquez ici pour choisir combien de jours, de semaines ou de mois : passé ce délai, plus personne ne peut télécharger vos fichiers."
+    },
+    "downloads": {
+      "title": "Limitez les téléchargements",
+      "text": "Ici, vous pouvez limiter le nombre de téléchargements : après le dernier, le lien ne marche plus. Sans limite, chacun peut télécharger autant de fois qu'il veut tant que le lien marche."
+    },
+    "password": {
+      "title": "Protégez-les par un mot de passe",
+      "text": "Pour des documents sensibles, ajoutez un mot de passe. Donnez-le à la personne par un autre moyen que le lien, par téléphone par exemple."
+    },
+    "recipients": {
+      "title": "Envoyez le lien par e-mail",
+      "text": "Cliquez ici et tapez l'adresse de chaque personne, puis Entrée : elles recevront le lien par e-mail. Sans destinataire, vous obtenez simplement un lien à copier."
     },
     "create": {
       "title": "Créez le lien",
@@ -1271,11 +1283,35 @@
     },
     "requests": {
       "title": "Demandez des fichiers à quelqu'un",
-      "text": "Vous attendez des documents d'une personne qui n'a pas de compte ? Indiquez son adresse ici : elle reçoit un lien, dépose ses fichiers, et vous les retrouvez dans Mes partages."
+      "text": "Vous attendez des documents d'une personne qui n'a pas de compte ? Choisissez d'abord comment la prévenir : par e-mail, elle reçoit le lien directement ; par lien, vous le lui transmettez vous-même. Elle dépose ses fichiers sans créer de compte."
+    },
+    "requests_waiting": {
+      "title": "Vos demandes en attente",
+      "text": "Tant que la personne n'a rien envoyé, sa demande attend ici. Vous pouvez la relancer, ou l'annuler si vous n'en avez plus besoin."
+    },
+    "requests_received": {
+      "title": "Les fichiers reçus",
+      "text": "Quand la personne a déposé ses fichiers, ils apparaissent ici, et aussi dans Mes partages."
+    },
+    "shares_filters": {
+      "title": "Retrouvez vos partages",
+      "text": "Tout ce que vous envoyez ou recevez arrive dans Mes partages. Ces boutons trient la liste : tous vos partages, ceux encore ouverts, ou ceux qui ont expiré."
     },
     "shares": {
-      "title": "Retrouvez vos partages",
-      "text": "Tout ce que vous envoyez ou recevez se retrouve ici. Pour chaque partage, vous pouvez recopier le lien, voir s'il a été téléchargé, le prolonger ou le supprimer."
+      "title": "Gérez chaque partage",
+      "text": "Chaque partage apparaît ici avec ses boutons : recopier le lien, voir combien de fois il a été téléchargé, le prolonger ou le supprimer."
+    },
+    "new_share": {
+      "title": "Un envoi rapide, de partout",
+      "text": "Ce bouton ouvre une petite fenêtre pour envoyer des fichiers sans quitter la page où vous êtes."
+    },
+    "search": {
+      "title": "Cherchez une page",
+      "text": "Tapez ici quelques lettres, ou Ctrl+K, pour retrouver une page ou un réglage sans chercher dans les menus."
+    },
+    "account": {
+      "title": "Votre compte",
+      "text": "Votre nom ouvre ce menu : Mon profil, où revoir cette visite, le thème clair ou sombre, et la déconnexion."
     },
     "end": {
       "title": "C'est tout !",
@@ -1292,8 +1328,8 @@
     },
     "profile": {
       "title": "Visite guidée",
-      "text": "Revoyez en une minute comment envoyer des fichiers, en demander, et retrouver vos partages.",
-      "text_no_requests": "Revoyez en une minute comment envoyer des fichiers et retrouver vos partages.",
+      "text": "Revoyez en quelques minutes comment envoyer des fichiers, en demander, et retrouver vos partages.",
+      "text_no_requests": "Revoyez en quelques minutes comment envoyer des fichiers et retrouver vos partages.",
       "button": "Revoir la visite"
     }
   }

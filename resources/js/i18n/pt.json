@@ -1240,7 +1240,7 @@
   "tour": {
     "welcome": {
       "title": "Bem-vindo a {name}",
-      "text": "Num minuto, mostramos-lhe o essencial para começar.",
+      "text": "Em poucos minutos, mostramos-lhe o essencial para começar.",
       "send_title": "Enviar ficheiros",
       "send_text": "a uma ou várias pessoas, por ligação ou por e-mail",
       "ask_title": "Pedir ficheiros",
@@ -1261,9 +1261,21 @@
       "text": "Arraste os seus ficheiros para aqui a partir do computador, ou clique em «Procurar» para os escolher. Pode adicionar vários, e até uma pasta inteira.",
       "text_touch": "Toque em «Procurar» para escolher os seus ficheiros ou fotografias. Pode adicionar vários de uma vez."
     },
-    "access": {
-      "title": "Escolha a duração e os destinatários",
-      "text": "Escolha durante quanto tempo a ligação funciona. Clique em «Enviar por e-mail» e escreva o endereço da pessoa: receberá a ligação diretamente. Também pode adicionar uma palavra-passe."
+    "expiry": {
+      "title": "Escolha durante quanto tempo a ligação funciona",
+      "text": "A ligação só funciona durante algum tempo. Clique aqui para escolher quantos dias, semanas ou meses: depois disso, ninguém pode transferir os seus ficheiros."
+    },
+    "downloads": {
+      "title": "Limite as transferências",
+      "text": "Aqui pode limitar o número de transferências: depois da última, a ligação deixa de funcionar. Sem limite, qualquer pessoa pode transferir quantas vezes quiser enquanto a ligação funcionar."
+    },
+    "password": {
+      "title": "Proteja-os com uma palavra-passe",
+      "text": "Para documentos sensíveis, adicione uma palavra-passe. Comunique-a à pessoa por outro meio que não a ligação, por telefone por exemplo."
+    },
+    "recipients": {
+      "title": "Envie a ligação por e-mail",
+      "text": "Clique aqui e escreva o endereço de cada pessoa, depois Enter: receberão a ligação por e-mail. Sem destinatário, obtém simplesmente uma ligação para copiar."
     },
     "create": {
       "title": "Crie a ligação",
@@ -1271,11 +1283,35 @@
     },
     "requests": {
       "title": "Peça ficheiros a alguém",
-      "text": "Espera documentos de alguém que não tem conta? Indique aqui o endereço: a pessoa recebe uma ligação, deposita os ficheiros e encontra-os em As minhas partilhas."
+      "text": "Espera documentos de alguém que não tem conta? Escolha primeiro como a avisar: por e-mail, recebe a ligação diretamente; por ligação, é a si que cabe transmiti-la. A pessoa deposita os ficheiros sem criar conta."
+    },
+    "requests_waiting": {
+      "title": "Os seus pedidos pendentes",
+      "text": "Enquanto a pessoa não enviar nada, o pedido espera aqui. Pode reenviá-lo, ou cancelá-lo se já não precisar dele."
+    },
+    "requests_received": {
+      "title": "Os ficheiros recebidos",
+      "text": "Quando a pessoa tiver depositado os ficheiros, aparecem aqui e também em As minhas partilhas."
+    },
+    "shares_filters": {
+      "title": "Encontre as suas partilhas",
+      "text": "Tudo o que envia ou recebe chega a As minhas partilhas. Estes botões ordenam a lista: todas as partilhas, as que ainda estão abertas ou as que expiraram."
     },
     "shares": {
-      "title": "Encontre as suas partilhas",
-      "text": "Tudo o que envia ou recebe fica aqui. Para cada partilha, pode copiar de novo a ligação, ver se foi transferida, prolongá-la ou eliminá-la."
+      "title": "Gira cada partilha",
+      "text": "Cada partilha aparece aqui com os seus botões: copiar de novo a ligação, ver quantas vezes foi transferida, prolongá-la ou eliminá-la."
+    },
+    "new_share": {
+      "title": "Um envio rápido, a partir de qualquer página",
+      "text": "Este botão abre uma pequena janela para enviar ficheiros sem sair da página onde está."
+    },
+    "search": {
+      "title": "Procure uma página",
+      "text": "Escreva aqui algumas letras, ou prima Ctrl+K, para encontrar uma página ou uma definição sem percorrer os menus."
+    },
+    "account": {
+      "title": "A sua conta",
+      "text": "O seu nome abre este menu: O meu perfil, onde pode rever esta visita, o tema claro ou escuro e o fim de sessão."
     },
     "end": {
       "title": "É tudo!",
@@ -1292,8 +1328,8 @@
     },
     "profile": {
       "title": "Visita guiada",
-      "text": "Reveja num minuto como enviar ficheiros, pedi-los e encontrar as suas partilhas.",
-      "text_no_requests": "Reveja num minuto como enviar ficheiros e encontrar as suas partilhas.",
+      "text": "Reveja em poucos minutos como enviar ficheiros, pedi-los e encontrar as suas partilhas.",
+      "text_no_requests": "Reveja em poucos minutos como enviar ficheiros e encontrar as suas partilhas.",
       "button": "Rever a visita"
     }
   }

@@ -1240,7 +1240,7 @@
   "tour": {
     "welcome": {
       "title": "Willkommen bei {name}",
-      "text": "In einer Minute zeigen wir Ihnen das Wichtigste für den Einstieg.",
+      "text": "In wenigen Minuten zeigen wir Ihnen das Wichtigste für den Einstieg.",
       "send_title": "Dateien senden",
       "send_text": "an eine oder mehrere Personen, per Link oder per E-Mail",
       "ask_title": "Dateien anfordern",
@@ -1261,9 +1261,21 @@
       "text": "Ziehen Sie Ihre Dateien von Ihrem Computer hierher oder klicken Sie auf „Durchsuchen“, um sie auszuwählen. Sie können mehrere hinzufügen, sogar einen ganzen Ordner.",
       "text_touch": "Tippen Sie auf „Durchsuchen“, um Ihre Dateien oder Fotos auszuwählen. Sie können mehrere auf einmal hinzufügen."
     },
-    "access": {
-      "title": "Dauer und Empfänger wählen",
-      "text": "Legen Sie fest, wie lange der Link gültig ist. Klicken Sie auf „Per E-Mail senden“ und geben Sie die Adresse der Person ein: Sie erhält den Link direkt. Sie können auch ein Passwort hinzufügen."
+    "expiry": {
+      "title": "Wählen Sie, wie lange der Link gilt",
+      "text": "Der Link gilt nur eine Zeit lang. Klicken Sie hier, um Tage, Wochen oder Monate zu wählen: Danach kann niemand mehr Ihre Dateien herunterladen."
+    },
+    "downloads": {
+      "title": "Downloads begrenzen",
+      "text": "Hier können Sie die Zahl der Downloads begrenzen: Nach dem letzten funktioniert der Link nicht mehr. Ohne Grenze kann jeder beliebig oft herunterladen, solange der Link gilt."
+    },
+    "password": {
+      "title": "Mit einem Passwort schützen",
+      "text": "Fügen Sie für vertrauliche Dokumente ein Passwort hinzu. Teilen Sie es der Person auf anderem Weg als den Link mit, zum Beispiel telefonisch."
+    },
+    "recipients": {
+      "title": "Den Link per E-Mail senden",
+      "text": "Klicken Sie hier und geben Sie die Adresse jeder Person ein, dann Enter: Jede Person erhält den Link per E-Mail. Ohne Empfänger bekommen Sie einfach einen Link zum Kopieren."
     },
     "create": {
       "title": "Link erstellen",
@@ -1271,11 +1283,35 @@
     },
     "requests": {
       "title": "Dateien bei jemandem anfordern",
-      "text": "Sie erwarten Dokumente von jemandem ohne Konto? Geben Sie hier die Adresse ein: Die Person erhält einen Link, lädt ihre Dateien hoch, und Sie finden sie unter Meine Freigaben."
+      "text": "Sie erwarten Dokumente von jemandem ohne Konto? Wählen Sie zuerst, wie Sie die Person erreichen: Per E-Mail erhält sie den Link direkt, per Link geben Sie ihn selbst weiter. Sie lädt ihre Dateien hoch, ohne ein Konto anzulegen."
+    },
+    "requests_waiting": {
+      "title": "Ihre offenen Anfragen",
+      "text": "Solange die Person nichts gesendet hat, wartet ihre Anfrage hier. Sie können sie erinnern oder die Anfrage zurückziehen, wenn Sie sie nicht mehr brauchen."
+    },
+    "requests_received": {
+      "title": "Die erhaltenen Dateien",
+      "text": "Sobald die Person ihre Dateien hochgeladen hat, erscheinen sie hier und auch unter Meine Freigaben."
+    },
+    "shares_filters": {
+      "title": "Ihre Freigaben wiederfinden",
+      "text": "Alles, was Sie senden oder empfangen, landet unter Meine Freigaben. Diese Schaltflächen sortieren die Liste: alle Freigaben, die noch offenen oder die abgelaufenen."
     },
     "shares": {
-      "title": "Ihre Freigaben wiederfinden",
-      "text": "Alles, was Sie senden oder empfangen, landet hier. Für jede Freigabe können Sie den Link erneut kopieren, sehen, ob sie heruntergeladen wurde, sie verlängern oder löschen."
+      "title": "Jede Freigabe verwalten",
+      "text": "Jede Freigabe erscheint hier mit ihren Schaltflächen: Link erneut kopieren, sehen, wie oft sie heruntergeladen wurde, verlängern oder löschen."
+    },
+    "new_share": {
+      "title": "Schnell senden, von überall",
+      "text": "Diese Schaltfläche öffnet ein kleines Fenster, um Dateien zu senden, ohne die aktuelle Seite zu verlassen."
+    },
+    "search": {
+      "title": "Eine Seite suchen",
+      "text": "Tippen Sie hier ein paar Buchstaben oder drücken Sie Ctrl+K, um eine Seite oder Einstellung zu finden, ohne durch die Menüs zu gehen."
+    },
+    "account": {
+      "title": "Ihr Konto",
+      "text": "Ihr Name öffnet dieses Menü: Mein Profil, wo Sie diesen Rundgang erneut ansehen können, das helle oder dunkle Design und die Abmeldung."
     },
     "end": {
       "title": "Das war's!",
@@ -1292,8 +1328,8 @@
     },
     "profile": {
       "title": "Rundgang",
-      "text": "Sehen Sie in einer Minute noch einmal, wie Sie Dateien senden, anfordern und Ihre Freigaben wiederfinden.",
-      "text_no_requests": "Sehen Sie in einer Minute noch einmal, wie Sie Dateien senden und Ihre Freigaben wiederfinden.",
+      "text": "Sehen Sie in wenigen Minuten noch einmal, wie Sie Dateien senden, anfordern und Ihre Freigaben wiederfinden.",
+      "text_no_requests": "Sehen Sie in wenigen Minuten noch einmal, wie Sie Dateien senden und Ihre Freigaben wiederfinden.",
       "button": "Rundgang ansehen"
     }
   }

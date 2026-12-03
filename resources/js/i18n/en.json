@@ -1240,7 +1240,7 @@
   "tour": {
     "welcome": {
       "title": "Welcome to {name}",
-      "text": "In one minute, we show you the essentials to get started.",
+      "text": "In a few minutes, we show you the essentials to get started.",
       "send_title": "Send files",
       "send_text": "to one or more people, by link or by e-mail",
       "ask_title": "Request files",
@@ -1261,9 +1261,21 @@
       "text": "Drag your files here from your computer, or click “Browse” to choose them. You can add several, and even a whole folder.",
       "text_touch": "Tap “Browse” to choose your files or photos. You can add several at once."
     },
-    "access": {
-      "title": "Choose how long, and who receives it",
-      "text": "Choose how long the link works. Click “Send by e-mail” and type the person's address: they will receive the link directly. You can also add a password."
+    "expiry": {
+      "title": "Choose how long the link works",
+      "text": "The link only works for a while. Click here to choose how many days, weeks or months: after that, nobody can download your files any more."
+    },
+    "downloads": {
+      "title": "Limit the downloads",
+      "text": "Here you can limit the number of downloads: after the last one, the link stops working. With no limit, anyone may download as often as they like while the link works."
+    },
+    "password": {
+      "title": "Protect them with a password",
+      "text": "For sensitive documents, add a password. Give it to the person some other way than the link, by phone for example."
+    },
+    "recipients": {
+      "title": "Send the link by e-mail",
+      "text": "Click here and type the address of each person, then Enter: they will receive the link by e-mail. With no recipient, you simply get a link to copy."
     },
     "create": {
       "title": "Create the link",
@@ -1271,11 +1283,35 @@
     },
     "requests": {
       "title": "Request files from someone",
-      "text": "Waiting for documents from someone who has no account? Enter their address here: they receive a link, drop their files, and you find them in My shares."
+      "text": "Waiting for documents from someone who has no account? First choose how to reach them: by e-mail, they receive the link directly; by link, you pass it on yourself. They drop their files without creating an account."
+    },
+    "requests_waiting": {
+      "title": "Your requests waiting",
+      "text": "Until the person has sent something, their request waits here. You can remind them, or cancel it if you no longer need it."
+    },
+    "requests_received": {
+      "title": "The files received",
+      "text": "Once the person has dropped their files, they appear here, and in My shares too."
+    },
+    "shares_filters": {
+      "title": "Find your shares",
+      "text": "Everything you send or receive arrives in My shares. These buttons sort the list: all your shares, those still open, or those that have expired."
     },
     "shares": {
-      "title": "Find your shares",
-      "text": "Everything you send or receive ends up here. For each share, you can copy the link again, see whether it was downloaded, extend it or delete it."
+      "title": "Manage each share",
+      "text": "Each share appears here with its buttons: copy the link again, see how many times it was downloaded, extend it or delete it."
+    },
+    "new_share": {
+      "title": "A quick send, from anywhere",
+      "text": "This button opens a small window to send files without leaving the page you are on."
+    },
+    "search": {
+      "title": "Search for a page",
+      "text": "Type a few letters here, or Ctrl+K, to find a page or a setting without going through the menus."
+    },
+    "account": {
+      "title": "Your account",
+      "text": "Your name opens this menu: My profile, where you can see this tour again, the light or dark theme, and signing out."
     },
     "end": {
       "title": "That's it!",
@@ -1292,8 +1328,8 @@
     },
     "profile": {
       "title": "Guided tour",
-      "text": "See again in one minute how to send files, request them, and find your shares.",
-      "text_no_requests": "See again in one minute how to send files and find your shares.",
+      "text": "See again in a few minutes how to send files, request them, and find your shares.",
+      "text_no_requests": "See again in a few minutes how to send files and find your shares.",
       "button": "See the tour again"
     }
   }

@@ -41,17 +41,17 @@ const navItems = computed(() =>
       </AppLink>
 
       <template v-if="variant === 'full'">
-        <button type="button" class="header-search" @click="emit('search')">
+        <button type="button" class="header-search" data-tour="search" @click="emit('search')">
           <Search aria-hidden="true" />
           <span class="header-search-label">{{ t('nav.search_placeholder') }}</span>
           <kbd>Ctrl+K</kbd>
         </button>
         <!-- A quick share in a window; its "More options" leads to the send page -->
-        <button type="button" class="header-new-share" @click="emit('new-share')" :aria-label="t('nav.new_share')">
+        <button type="button" class="header-new-share" data-tour="new_share" @click="emit('new-share')" :aria-label="t('nav.new_share')">
           <Plus aria-hidden="true" />
           <span>{{ t('nav.new_share') }}</span>
         </button>
-        <AccountMenu :name="userName" :avatar-seed="userAvatarSeed" @logout="emit('logout')" />
+        <AccountMenu data-tour="account" :name="userName" :avatar-seed="userAvatarSeed" @logout="emit('logout')" />
       </template>
 
       <div class="app-header-end" v-else>

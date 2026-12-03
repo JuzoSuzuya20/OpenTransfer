@@ -10,9 +10,11 @@ published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` fol
 ### Added
 
 - A guided tour for members. On their first sign-in (accounts that already exist included), the
-  application offers one minute over its real pages: where to drop the files, how long the link works
-  and who receives it, how to create it, how to request files from someone without an account, and
-  where every share ends up. It is skipped in one click (or Escape), never comes back by itself, and
+  application offers a few minutes over its real pages, one element at a time: where to drop the
+  files, how long the link works, a limit of downloads, a password, who receives it by e-mail, how to
+  create the link; how to request files from someone without an account, the requests waiting and the
+  files received; how to sort and manage every share; the quick send, the search and the account
+  menu of the header. It is skipped in one click (or Escape), never comes back by itself, and
   starts again from My profile. Its file requests step leaves when file requests are off; admins are
   not offered it but may start it from their profile; the guests of a file request never see it.
   The server keeps when it was seen (`users.tour_seen_at`, a new column filled by a migration)
