@@ -735,7 +735,9 @@
       "two_factor_on": "Autenticación de dos factores activada",
       "cannot_force_reset_own_password": "Cambie su propia contraseña desde su perfil",
       "force_reset_password_failed": "No se ha podido restablecer la contraseña",
-      "password_errors": "Revise los campos de la contraseña"
+      "password_errors": "Revise los campos de la contraseña",
+      "offer_tour": "Ofrecer la visita guiada en el próximo inicio de sesión",
+      "offer_tour_help": "Marcada, la visita se abre en su próximo inicio de sesión, como en el primero. Se desmarca sola una vez terminada o saltada la visita."
     },
     "failedToLoadSettings": "No se han podido cargar los ajustes",
     "failedToSaveSettings": "No se han podido guardar los ajustes"

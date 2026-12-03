@@ -59,6 +59,58 @@ class GuidedTourTest extends TestCase
         $this->postJson('/api/users/me/tour-seen')->assertUnauthorized();
     }
 
+    private function admin(): User
+    {
+        return User::factory()->create(['admin' => true, 'active' => true, 'is_guest' => false, 'must_change_password' => false, 'email' => 'admin@ville.example']);
+    }
+
+    public function test_an_admin_offers_the_tour_again_at_the_next_sign_in(): void
+    {
+        $member = $this->member();
+        $member->forceFill(['tour_seen_at' => now()])->save();
+        $this->actingAs($this->admin(), 'api')->putJson("/api/users/{$member->id}", ['offer_tour' => true])->assertOk();
+        $this->assertNull($member->fresh()->tour_seen_at);
+    }
+
+    public function test_an_admin_unticks_it_for_a_member_who_never_saw_it(): void
+    {
+        $member = $this->member();
+        $this->actingAs($this->admin(), 'api')->putJson("/api/users/{$member->id}", ['offer_tour' => false])->assertOk();
+        $this->assertNotNull($member->fresh()->tour_seen_at);
+    }
+
+    public function test_a_box_left_unticked_keeps_the_date_it_was_seen(): void
+    {
+        $member = $this->member();
+        $this->travelTo('2026-12-03 09:00:00');
+        $member->forceFill(['tour_seen_at' => now()])->save();
+        $this->travelTo('2026-12-10 09:00:00');
+        $this->actingAs($this->admin(), 'api')->putJson("/api/users/{$member->id}", ['name' => 'Camille M.', 'offer_tour' => false])->assertOk();
+        $this->assertSame('2026-12-03 09:00:00', $member->fresh()->tour_seen_at->format('Y-m-d H:i:s'));
+    }
+
+    public function test_the_edit_without_the_box_changes_nothing(): void
+    {
+        $member = $this->member();
+        $member->forceFill(['tour_seen_at' => now()])->save();
+        $this->actingAs($this->admin(), 'api')->putJson("/api/users/{$member->id}", ['name' => 'Camille M.'])->assertOk();
+        $this->assertNotNull($member->fresh()->tour_seen_at);
+    }
+
+    public function test_a_member_cannot_offer_it_to_themselves_again(): void
+    {
+        $member = $this->member();
+        $member->forceFill(['tour_seen_at' => now()])->save();
+        $this->actingAs($member, 'api')->putJson('/api/users/me', ['offer_tour' => true])->assertOk();
+        $this->assertNotNull($member->fresh()->tour_seen_at);
+    }
+
+    public function test_the_box_takes_a_yes_or_a_no_only(): void
+    {
+        $member = $this->member();
+        $this->actingAs($this->admin(), 'api')->putJson("/api/users/{$member->id}", ['offer_tour' => 'demain'])->assertStatus(400);
+    }
+
     public function test_the_profile_update_does_not_set_it(): void
     {
         $member = $this->member();

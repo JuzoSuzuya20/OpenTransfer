@@ -77,6 +77,8 @@ const handleEditUserClick = (user) => {
   editUser.value = user
   editUser.value.admin = user.admin == 1
   editUser.value.must_change_password = user.must_change_password == 1
+  // Ticked while the account has not seen the guided tour: it opens at its next sign-in
+  editUser.value.offer_tour = !user.tour_seen_at
   editUserFormActive.value = true
 }
 
@@ -358,11 +360,13 @@ const confirmForceResetPassword = () => {
         <div class="checkbox-container">
           <input type="checkbox" v-model="editUser.admin" id="edit_user_admin" />
           <label for="edit_user_admin">{{ $t('settings.users.admin') }}</label>
-          <p class="help-text">
-            {{ $t('settings.users.admin_help_text') }}
-            <br />
-            {{ $t('settings.users.admin_help_text_2') }}
-          </p>
+        </div>
+
+        <!-- The tour never opens by itself for an admin: the box is for the members -->
+        <div class="checkbox-container" v-if="!editUser.admin">
+          <input type="checkbox" v-model="editUser.offer_tour" id="edit_user_offer_tour" aria-describedby="edit_user_offer_tour_help" />
+          <label for="edit_user_offer_tour">{{ $t('settings.users.offer_tour') }}</label>
+          <p class="help-text" id="edit_user_offer_tour_help">{{ $t('settings.users.offer_tour_help') }}</p>
         </div>
 
         <div class="button-bar">

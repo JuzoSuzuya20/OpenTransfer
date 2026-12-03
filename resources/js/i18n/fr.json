@@ -735,7 +735,9 @@
       "two_factor_on": "Double authentification activée",
       "cannot_force_reset_own_password": "Changez votre propre mot de passe depuis votre profil",
       "force_reset_password_failed": "Le mot de passe n'a pas pu être réinitialisé",
-      "password_errors": "Vérifiez les champs du mot de passe"
+      "password_errors": "Vérifiez les champs du mot de passe",
+      "offer_tour": "Proposer la visite guidée à la prochaine connexion",
+      "offer_tour_help": "Cochée, la visite s'ouvre à sa prochaine connexion, comme à la première. Elle se décoche d'elle-même une fois la visite terminée ou passée."
     },
     "failedToLoadSettings": "Les réglages n'ont pas pu être chargés",
     "failedToSaveSettings": "Les réglages n'ont pas pu être enregistrés"

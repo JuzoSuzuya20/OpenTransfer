@@ -335,6 +335,8 @@ class UsersController extends Controller
       'name' => ['string', 'max:255'],
       'must_change_password' => ['boolean'],
       'admin' => ['boolean'],
+      // Offer the guided tour again at the next sign-in (ticked) or not (unticked): not a column
+      'offer_tour' => ['boolean'],
     ]);
 
     if ($validator->fails()) {
@@ -352,7 +354,17 @@ class UsersController extends Controller
 
     try {
       // Admin-only route: the validated keys include the admin and must_change_password flags
-      $user->forceFill($validator->validated())->save();
+      $changes = $validator->validated();
+      $offerTour = array_key_exists('offer_tour', $changes) ? filter_var($changes['offer_tour'], FILTER_VALIDATE_BOOLEAN) : null;
+      unset($changes['offer_tour']);
+      $user->forceFill($changes);
+      // Ticked: the tour opens again at the next sign-in. Unticked: seen, keeping the first date.
+      if ($offerTour === true) {
+        $user->tour_seen_at = null;
+      } elseif ($offerTour === false && $user->tour_seen_at === null) {
+        $user->tour_seen_at = now();
+      }
+      $user->save();
       // A password set by an admin ends the sessions of the account
       if ($request->filled('password')) {
         SessionRevocation::end($user);
