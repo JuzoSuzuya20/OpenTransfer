@@ -82,6 +82,7 @@ class User extends Authenticatable implements JWTSubject
             'totp_secret' => 'encrypted',
             'totp_enabled_at' => 'datetime',
             'two_factor_recovery_codes' => 'encrypted',
+            'tour_seen_at' => 'datetime',
         ];
     }
 

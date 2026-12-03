@@ -92,6 +92,8 @@ Route::group([], function ($router) {
             Route::post('/email', [EmailChangeController::class, 'request'])->name('profile.email.request')->middleware('throttle:6,1');
             Route::post('/email/confirm', [EmailChangeController::class, 'confirm'])->name('profile.email.confirm');
             Route::delete('/providers/{providerId}', [UsersController::class, 'unlinkProvider'])->name('profile.unlinkProvider');
+            // the guided tour, seen once
+            Route::post('/tour-seen', [UsersController::class, 'markTourSeen'])->name('profile.tourSeen');
 
             //second factor
             Route::get('/2fa', [TwoFactorController::class, 'status'])->name('profile.2fa.status');

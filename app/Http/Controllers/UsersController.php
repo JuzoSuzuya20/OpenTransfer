@@ -68,6 +68,25 @@ class UsersController extends Controller
   }
 
   //unlink a provider from current user
+  // The member saw the guided tour (passed or finished it): it is no longer offered by itself. The
+  // first date stays; the tour started again from the profile changes nothing.
+  public function markTourSeen()
+  {
+    $user = Auth::user();
+
+    if ($user->tour_seen_at === null) {
+      $user->forceFill(['tour_seen_at' => now()])->save();
+    }
+
+    return response()->json([
+      'status' => 'success',
+      'message' => 'Tour marked as seen',
+      'data' => [
+        'tour_seen_at' => $user->tour_seen_at,
+      ]
+    ]);
+  }
+
   public function unlinkProvider($providerId)
   {
     $user = Auth::user();
