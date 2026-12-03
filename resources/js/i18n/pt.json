@@ -736,8 +736,7 @@
       "cannot_force_reset_own_password": "Altere a sua palavra-passe a partir do seu perfil",
       "force_reset_password_failed": "Não foi possível repor a palavra-passe",
       "password_errors": "Verifique os campos da palavra-passe",
-      "offer_tour": "Propor a visita guiada no próximo início de sessão",
-      "offer_tour_help": "Marcada, a visita abre-se no próximo início de sessão, como no primeiro. Desmarca-se sozinha quando a visita é terminada ou saltada."
+      "offer_tour": "Visita no próximo início de sessão"
     },
     "failedToLoadSettings": "Não foi possível carregar as definições",
     "failedToSaveSettings": "Não foi possível guardar as definições"

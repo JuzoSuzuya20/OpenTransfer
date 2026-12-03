@@ -1,4 +1,5 @@
 <script setup>
+import { userUpdate } from '../../lib/userForm'
 import { ref, onMounted, defineEmits } from 'vue'
 import { pinLeaving } from '../../lib/motion'
 import { getUsers, createUser, deleteUser, updateUser, forceResetPassword, resetUserTwoFactor } from '../../api'
@@ -77,8 +78,10 @@ const handleEditUserClick = (user) => {
   editUser.value = user
   editUser.value.admin = user.admin == 1
   editUser.value.must_change_password = user.must_change_password == 1
-  // Ticked while the account has not seen the guided tour: it opens at its next sign-in
+  // Ticked while the account has not seen the guided tour: it opens at its next sign-in. Sent only
+  // when changed (lib/userForm)
   editUser.value.offer_tour = !user.tour_seen_at
+  tourOfferedAtOpening = editUser.value.offer_tour
   editUserFormActive.value = true
 }
 
@@ -100,6 +103,8 @@ const newUserFormClickOutside = (event) => {
 }
 
 const editUserFormActive = ref(false)
+// The box of the tour as the window opened (lib/userForm)
+let tourOfferedAtOpening = null
 
 const editUserFormClickOutside = (event) => {
   if (!event.target.closest('.user-form')) {
@@ -134,7 +139,7 @@ const saveUser = () => {
       }
     )
   } else if (editUserFormActive.value) {
-    updateUser(editUser.value).then(
+    updateUser(userUpdate(editUser.value, tourOfferedAtOpening)).then(
       (data) => {
         loadUsers()
         editUserFormActive.value = false
@@ -362,11 +367,9 @@ const confirmForceResetPassword = () => {
           <label for="edit_user_admin">{{ $t('settings.users.admin') }}</label>
         </div>
 
-        <!-- The tour never opens by itself for an admin: the box is for the members -->
-        <div class="checkbox-container" v-if="!editUser.admin">
-          <input type="checkbox" v-model="editUser.offer_tour" id="edit_user_offer_tour" aria-describedby="edit_user_offer_tour_help" />
+        <div class="checkbox-container">
+          <input type="checkbox" v-model="editUser.offer_tour" id="edit_user_offer_tour" />
           <label for="edit_user_offer_tour">{{ $t('settings.users.offer_tour') }}</label>
-          <p class="help-text" id="edit_user_offer_tour_help">{{ $t('settings.users.offer_tour_help') }}</p>
         </div>
 
         <div class="button-bar">

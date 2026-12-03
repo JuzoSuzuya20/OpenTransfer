@@ -5,6 +5,19 @@ a major version for a change that needs action on an existing instance (data, co
 version for a large update, a patch version for fixes. Each version is a `vX.Y.Z` tag, and the image is
 published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` follows `main`.
 
+## [1.6.2] — unreleased
+
+### Fixed
+
+- Administration > Users > Edit: the box of the guided tour no longer goes away when "Admin" is
+  ticked. It now works for an admin too: ticked, the tour opens at their next sign-in. The admins
+  already there start as having seen it (a migration), so nothing changes for them until their box
+  is ticked; an admin account created from now on is offered the tour once, as a member is
+- Saving the edit window of a user no longer offers the tour again by itself: its box goes to the
+  server only when it was changed (filled from the list loaded with the page, it could be out of
+  date when the person saw the tour since)
+- The box reads "Tour at the next sign-in", without a description under it
+
 ## [1.6.1] — 2026-12-03
 
 ### Added

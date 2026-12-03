@@ -225,7 +225,7 @@ watch(
       const profile = await getMyProfile()
       userName.value = profile.name ?? ''
       userAvatarSeed.value = profile.avatar_seed ?? ''
-      if (shouldOfferTour({ profile, admin: store.isAdmin(), guest: store.isGuest(), mustChangePassword: store.mustChangePassword })) {
+      if (shouldOfferTour({ profile, guest: store.isGuest(), mustChangePassword: store.mustChangePassword })) {
         await nextTick()
         tour.value?.start(0)
       }

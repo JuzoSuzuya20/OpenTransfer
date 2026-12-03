@@ -736,8 +736,7 @@
       "cannot_force_reset_own_password": "Ändern Sie Ihr eigenes Passwort in Ihrem Profil",
       "force_reset_password_failed": "Das Passwort konnte nicht zurückgesetzt werden",
       "password_errors": "Prüfen Sie die Passwortfelder",
-      "offer_tour": "Rundgang bei der nächsten Anmeldung anbieten",
-      "offer_tour_help": "Angehakt öffnet sich der Rundgang bei der nächsten Anmeldung, wie bei der ersten. Der Haken verschwindet von selbst, sobald der Rundgang beendet oder übersprungen ist."
+      "offer_tour": "Rundgang bei der nächsten Anmeldung"
     },
     "failedToLoadSettings": "Die Einstellungen konnten nicht geladen werden",
     "failedToSaveSettings": "Die Einstellungen konnten nicht gespeichert werden"

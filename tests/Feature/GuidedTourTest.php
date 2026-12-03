@@ -111,6 +111,31 @@ class GuidedTourTest extends TestCase
         $this->actingAs($this->admin(), 'api')->putJson("/api/users/{$member->id}", ['offer_tour' => 'demain'])->assertStatus(400);
     }
 
+    public function test_the_admins_already_there_are_marked_as_having_seen_it(): void
+    {
+        // Until 1.6.1 the tour never opened by itself for an admin: their box starts unticked
+        $admin = $this->admin();
+        $member = $this->member();
+        (require database_path('migrations/2026_12_03_000002_mark_tour_seen_for_existing_admins.php'))->up();
+        $this->assertNotNull($admin->fresh()->tour_seen_at);
+        $this->assertNull($member->fresh()->tour_seen_at);
+    }
+
+    public function test_an_admin_ticks_the_box_for_another_admin(): void
+    {
+        $other = User::factory()->create(['admin' => true, 'active' => true, 'is_guest' => false, 'must_change_password' => false, 'email' => 'dominique@ville.example']);
+        $other->forceFill(['tour_seen_at' => now()])->save();
+        $this->actingAs($this->admin(), 'api')->putJson("/api/users/{$other->id}", ['offer_tour' => true])->assertOk();
+        $this->assertNull($other->fresh()->tour_seen_at);
+    }
+
+    public function test_an_admin_marks_their_own_tour_seen(): void
+    {
+        $admin = $this->admin();
+        $this->actingAs($admin, 'api')->postJson('/api/users/me/tour-seen')->assertOk();
+        $this->assertNotNull($admin->fresh()->tour_seen_at);
+    }
+
     public function test_the_profile_update_does_not_set_it(): void
     {
         $member = $this->member();

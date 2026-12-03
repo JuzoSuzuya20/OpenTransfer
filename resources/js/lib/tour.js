@@ -14,11 +14,11 @@ export const SAME_PAGE_WAIT_MS = 300
 // Right after a step arrives, a click is a double click on the button that brought it: ignored
 export const SETTLE_MS = 300
 
-// Offered by itself once, to a member who never saw it: not before the profile is known, not to an
-// admin (who starts it from the profile), not to the guest of a file request, not over a password
-// that must be changed first
-export const shouldOfferTour = ({ profile, admin, guest, mustChangePassword }) =>
-  profile !== null && typeof profile === 'object' && profile.tour_seen_at == null && !admin && !guest && !mustChangePassword
+// Offered by itself once, to an account that has not seen it (its box in Administration > Users
+// says so; the admins there before 1.6.2 start seen): not before the profile is known, not to the
+// guest of a file request, not over a password that must be changed first
+export const shouldOfferTour = ({ profile, guest, mustChangePassword }) =>
+  profile !== null && typeof profile === 'object' && profile.tour_seen_at == null && !guest && !mustChangePassword
 
 // Each step: the page it shows (null: wherever the tour is) and the element it lights
 // ([data-tour], named as the step). The steps of the file requests go when they are off; those of

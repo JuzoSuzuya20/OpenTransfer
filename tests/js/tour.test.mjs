@@ -13,12 +13,16 @@ test('nobody else is offered it', () => {
   const base = { profile: { tour_seen_at: null }, admin: false, guest: false, mustChangePassword: false }
   assert.equal(shouldOfferTour({ ...base, profile: null }), false)
   assert.equal(shouldOfferTour({ ...base, profile: { tour_seen_at: '2026-12-03T09:00:00Z' } }), false)
-  assert.equal(shouldOfferTour({ ...base, admin: true }), false)
   assert.equal(shouldOfferTour({ ...base, guest: true }), false)
   assert.equal(shouldOfferTour({ ...base, mustChangePassword: true }), false)
 })
 
 const ALL = ['welcome', 'files', 'expiry', 'downloads', 'password', 'recipients', 'create', 'requests', 'requests_waiting', 'requests_received', 'shares_filters', 'shares', 'new_share', 'search', 'account', 'end']
+
+test('an admin who has not seen it is offered it too: the box of their account says so', () => {
+  assert.equal(shouldOfferTour({ profile: { tour_seen_at: null }, admin: true, guest: false, mustChangePassword: false }), true)
+  assert.equal(shouldOfferTour({ profile: { tour_seen_at: '2026-12-03T09:00:00Z' }, admin: true, guest: false, mustChangePassword: false }), false)
+})
 
 test('the steps, with and without file requests', () => {
   assert.deepEqual(tourSteps({ fileRequests: true }).map((s) => s.id), ALL)

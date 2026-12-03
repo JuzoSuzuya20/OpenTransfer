@@ -736,8 +736,7 @@
       "cannot_force_reset_own_password": "Cambia la tua password dal tuo profilo",
       "force_reset_password_failed": "Non è stato possibile reimpostare la password",
       "password_errors": "Controlla i campi della password",
-      "offer_tour": "Proponi la visita guidata al prossimo accesso",
-      "offer_tour_help": "Se selezionata, la visita si apre al prossimo accesso, come al primo. Si deseleziona da sola quando la visita è terminata o saltata."
+      "offer_tour": "Visita al prossimo accesso"
     },
     "failedToLoadSettings": "Non è stato possibile caricare le impostazioni",
     "failedToSaveSettings": "Non è stato possibile salvare le impostazioni"

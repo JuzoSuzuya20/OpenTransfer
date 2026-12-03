@@ -736,8 +736,7 @@
       "cannot_force_reset_own_password": "Wijzig je eigen wachtwoord via je profiel",
       "force_reset_password_failed": "Het wachtwoord kon niet worden opnieuw ingesteld",
       "password_errors": "Controleer de wachtwoordvelden",
-      "offer_tour": "De rondleiding aanbieden bij de volgende aanmelding",
-      "offer_tour_help": "Aangevinkt opent de rondleiding bij de volgende aanmelding, zoals bij de eerste. Het vinkje verdwijnt vanzelf zodra de rondleiding is afgerond of overgeslagen."
+      "offer_tour": "Rondleiding bij volgende aanmelding"
     },
     "failedToLoadSettings": "De instellingen konden niet worden geladen",
     "failedToSaveSettings": "De instellingen konden niet worden opgeslagen"

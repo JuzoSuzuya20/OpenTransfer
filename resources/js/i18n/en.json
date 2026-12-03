@@ -736,8 +736,7 @@
       "cannot_force_reset_own_password": "Change your own password from your profile",
       "force_reset_password_failed": "The password could not be reset",
       "password_errors": "Check the password fields",
-      "offer_tour": "Offer the guided tour at the next sign-in",
-      "offer_tour_help": "Ticked, the tour opens at their next sign-in, as at the first one. It unticks itself once the tour is finished or skipped."
+      "offer_tour": "Tour at the next sign-in"
     },
     "failedToLoadSettings": "The settings could not be loaded",
     "failedToSaveSettings": "The settings could not be saved"
