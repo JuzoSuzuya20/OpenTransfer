@@ -227,6 +227,16 @@ button.ot-tour-close {
     margin-top: -6px;
     text-align: center;
   }
+
+  // The end: everything in the middle, under its check mark
+  &.is-end {
+    align-items: center;
+    text-align: center;
+
+    .ot-tour-actions {
+      align-self: stretch;
+    }
+  }
 }
 
 .ot-tour-badge {

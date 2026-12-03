@@ -20,10 +20,10 @@ export const SETTLE_MS = 300
 export const shouldOfferTour = ({ profile, admin, guest, mustChangePassword }) =>
   profile !== null && typeof profile === 'object' && profile.tour_seen_at == null && !admin && !guest && !mustChangePassword
 
-// Each step: the page it shows (null: wherever the tour is), the element it lights ([data-tour],
-// named as the step) and the menu tab lit with it ([data-tour-tab]), on the first step of a page.
-// The steps of the file requests go when they are off; those of the header stay on the page.
-const step = (id, path, tab = null) => ({ id, path, target: id === 'welcome' || id === 'end' ? null : id, tab })
+// Each step: the page it shows (null: wherever the tour is) and the element it lights
+// ([data-tour], named as the step). The steps of the file requests go when they are off; those of
+// the header stay on the page.
+const step = (id, path) => ({ id, path, target: id === 'welcome' || id === 'end' ? null : id })
 
 export const tourSteps = ({ fileRequests }) =>
   [
@@ -35,9 +35,9 @@ export const tourSteps = ({ fileRequests }) =>
     step('recipients', '/'),
     step('create', '/'),
     ...(fileRequests
-      ? [step('requests', '/requests', 'requests'), step('requests_waiting', '/requests'), step('requests_received', '/requests')]
+      ? [step('requests', '/requests'), step('requests_waiting', '/requests'), step('requests_received', '/requests')]
       : []),
-    step('shares_filters', '/my-shares', 'my-shares'),
+    step('shares_filters', '/my-shares'),
     step('shares', '/my-shares'),
     step('new_share', null),
     step('search', null),

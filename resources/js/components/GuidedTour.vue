@@ -7,6 +7,7 @@
 import { ref, reactive, shallowRef, computed, watch, nextTick, inject, onBeforeUnmount } from 'vue'
 import { useTranslate } from '@tolgee/vue'
 import { X, Compass, Send, Inbox, List, Check } from 'lucide-vue-next'
+import { burst, centreOf } from '../lib/confetti'
 import {
   tourSteps,
   stepCounter,
@@ -31,10 +32,10 @@ const steps = shallowRef([])
 const root = ref(null)
 const bubble = ref(null)
 const primary = ref(null)
+const endBadge = ref(null)
 const announcement = ref('')
 const viewport = reactive({ width: window.innerWidth, height: window.innerHeight })
 const hole = ref(null)
-const tabHole = ref(null)
 const bubbleSize = reactive({ width: 380, height: 240 })
 let returnFocus = null
 let navigatedAt = -Infinity
@@ -126,9 +127,6 @@ const measure = () => {
   const element = step.value?.target ? state.value.element : null
   const nextHole = element?.isConnected ? padded(element.getBoundingClientRect(), 6) : null
   if (!sameBox(hole.value, nextHole)) hole.value = nextHole
-  const tab = step.value?.tab && !narrow.value ? document.querySelector(`[data-tour-tab="${step.value.tab}"]`) : null
-  const nextTab = tab ? padded(tab.getBoundingClientRect(), 2) : null
-  if (!sameBox(tabHole.value, nextTab)) tabHole.value = nextTab
   if (bubble.value) {
     if (bubbleSize.width !== bubble.value.offsetWidth) bubbleSize.width = bubble.value.offsetWidth
     if (bubbleSize.height !== bubble.value.offsetHeight) bubbleSize.height = bubble.value.offsetHeight
@@ -199,7 +197,6 @@ const onEnd = (how) => {
   setInert(false)
   announcement.value = ''
   hole.value = null
-  tabHole.value = null
   emit('ended', how)
   // Back where the person was, or on the page when that element went with the page
   const back = returnFocus?.isConnected ? returnFocus : document.getElementById('main')
@@ -214,7 +211,6 @@ const start = async (index = 0) => {
   }
   returnFocus = document.activeElement
   hole.value = null
-  tabHole.value = null
   steps.value = tourSteps({ fileRequests: props.fileRequests })
   run.value = createTourRun({ steps: steps.value, go, waitForTarget, onEnd, wrap: reactive })
   setInert(true)
@@ -236,6 +232,8 @@ watch([stepId, () => state.value?.index], async () => {
   await nextTick()
   measure()
   if (element) bringIntoView(element)
+  // The end of the tour is celebrated like a share sent: confetti from its check mark
+  if (stepId.value === 'end' && endBadge.value) burst(centreOf(endBadge.value))
   primary.value?.focus({ preventScroll: true })
   announcement.value = counter.value
     ? t.value('tour.announce', { ...counter.value, title: t.value(`tour.${stepId.value}.title`) })
@@ -259,12 +257,10 @@ defineExpose({ start })
           <mask id="ot-tour-mask">
             <rect width="100%" height="100%" fill="white" />
             <rect v-if="hole" :x="hole.left" :y="hole.top" :width="hole.width" :height="hole.height" rx="10" fill="black" />
-            <rect v-if="tabHole" :x="tabHole.left" :y="tabHole.top" :width="tabHole.width" :height="tabHole.height" rx="6" fill="black" />
           </mask>
         </defs>
         <rect class="ot-tour-shade" width="100%" height="100%" mask="url(#ot-tour-mask)" />
         <rect v-if="hole" class="ot-tour-ring" :x="hole.left" :y="hole.top" :width="hole.width" :height="hole.height" rx="10" />
-        <rect v-if="tabHole" class="ot-tour-ring" :x="tabHole.left" :y="tabHole.top" :width="tabHole.width" :height="tabHole.height" rx="6" />
       </svg>
 
       <div v-if="stepId === 'welcome'" class="ot-tour-center">
@@ -297,8 +293,8 @@ defineExpose({ start })
       </div>
 
       <div v-else-if="stepId === 'end'" class="ot-tour-center">
-        <section class="ot-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="ot-tour-title" aria-describedby="ot-tour-text">
-          <span class="ot-tour-badge is-done" aria-hidden="true"><Check /></span>
+        <section class="ot-tour-dialog is-end" role="dialog" aria-modal="true" aria-labelledby="ot-tour-title" aria-describedby="ot-tour-text">
+          <span ref="endBadge" class="ot-tour-badge is-done" aria-hidden="true"><Check /></span>
           <div class="ot-tour-copy">
             <h2 id="ot-tour-title">{{ t('tour.end.title') }}</h2>
             <p id="ot-tour-text">{{ fileRequests ? t('tour.end.text') : t('tour.end.text_no_requests') }}</p>
