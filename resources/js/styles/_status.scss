@@ -14,32 +14,40 @@
     padding: 20px 24px;
     box-sizing: border-box;
 
-    img {
-      display: block;
-      max-height: 40px;
-      max-width: 100%;
-    }
   }
-  .status-mark {
+  // The brand as the header of the application draws it (components/layout/BrandMark.vue): the logo
+  // of the instance in a square of 28 px, then its name as typed
+  .status-brand-mark {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .brand-mark,
+  .brand-logo-img {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+  }
+  .brand-mark {
+    display: block;
+    background: var(--ot-logo) center / contain no-repeat;
+  }
+  .brand-logo-img {
+    display: block;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .brand-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 1.1875rem;
     font-weight: 800;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    line-height: 1.3;
     color: var(--ot-heading);
-
-    rect {
-      fill: var(--ot-accent);
-    }
-    path {
-      fill: none;
-      stroke: var(--ot-on-accent);
-      stroke-width: 2.4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
   }
 
   .status-main {
@@ -48,6 +56,11 @@
     align-items: flex-start;
     justify-content: center;
     padding: 24px 16px 48px;
+  }
+  // One card at a time: "waiting" until the download started, then "started" (lib/archiveWait);
+  // display: flex below would otherwise win over the hidden attribute
+  .status-card[hidden] {
+    display: none;
   }
   .status-card {
     box-sizing: border-box;
@@ -92,6 +105,10 @@
     &.is-failed {
       background: var(--ot-danger-soft);
       color: var(--ot-danger-text);
+    }
+    &.is-done {
+      background: var(--ot-success-soft);
+      color: var(--ot-success);
     }
     &.is-working svg {
       animation: status-turn 1.1s var(--ot-ease-loop) infinite;

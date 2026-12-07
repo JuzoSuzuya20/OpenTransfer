@@ -1,12 +1,20 @@
 @extends('shares.status')
 
 {{-- Without a password, the page asks again on its own: the download starts once the archive
-     exists. With one, a reload would come back without it: the share page asks for it again. --}}
+     exists, and the page then says so (lib/archiveWait; without the script, it reloads alone).
+     With one, a reload would come back without it: the share page asks for it again. --}}
 @section('head')
   @unless ($share->password)
-    <meta http-equiv="refresh" content="10" />
+    <noscript><meta http-equiv="refresh" content="10" /></noscript>
   @endunless
 @endsection
+
+@unless ($share->password)
+  @section('main-attributes', 'data-auto-download')
+  @section('started-title', __('shares.started_title', [], $locale))
+  @section('started-text', __('shares.started_text', ['name' => $share->name], $locale))
+  @section('started-action', __('shares.download_again', [], $locale))
+@endunless
 
 @section('title', __('shares.pending_title', [], $locale))
 @section('icon-class', 'is-working')

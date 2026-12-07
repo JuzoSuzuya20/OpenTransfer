@@ -96,6 +96,55 @@ class SharePreparationPagesTest extends TestCase
         $response->assertSee('Descarga no disponible');
     }
 
+    public function test_the_pages_wear_the_brand_of_the_application(): void
+    {
+        Setting::where('key', 'application_name')->update(['value' => 'Drop Me']);
+        app(SettingsService::class)->clearCache();
+
+        $html = $this->get('/api/shares/' . $this->share('pending')->long_id . '/download')->getContent();
+
+        // The logo of the application (its main colour), then its name as typed
+        $this->assertStringContainsString('class="brand-mark"', $html);
+        $this->assertStringContainsString('<span class="brand-name">Drop Me</span>', $html);
+        // Not the arrow drawn for these pages alone
+        $this->assertStringNotContainsString('<path d="M8 15l6-6 6 6M14 9v11"', $html);
+    }
+
+    public function test_the_pages_take_the_main_colour_and_the_theme_of_the_browser(): void
+    {
+        Setting::where('key', 'accent_color')->update(['value' => 'emerald']);
+        app(SettingsService::class)->clearCache();
+
+        $html = $this->get('/api/shares/' . $this->share('failed')->long_id . '/download')->getContent();
+
+        $this->assertStringContainsString('<script src="/theme.js"></script>', $html);
+        $this->assertStringContainsString('<style id="ot-accent">', $html);
+        $this->assertStringContainsString('logo-emerald.png', $html);
+    }
+
+    public function test_a_share_being_prepared_says_when_its_download_has_started(): void
+    {
+        $html = $this->get('/api/shares/' . $this->share('pending')->long_id . '/download')->getContent();
+
+        // The script reloads and, once the archive came as a download, shows this in place of the wheel
+        $this->assertStringContainsString('data-auto-download', $html);
+        $this->assertMatchesRegularExpression('/<section[^>]*data-started[^>]*hidden/', $html);
+        $this->assertStringContainsString('Téléchargement lancé', $html);
+        $this->assertStringContainsString('Relancer le téléchargement', $html);
+        // Without the script, the page still reloads by itself
+        $this->assertMatchesRegularExpression('/<noscript>\s*<meta http-equiv="refresh"/', $html);
+    }
+
+    public function test_a_protected_share_being_prepared_does_not_reload_nor_announce_a_download(): void
+    {
+        $share = $this->share('pending', 'secret-pass');
+
+        $html = $this->post("/api/shares/{$share->long_id}/download", ['password' => 'secret-pass'])->getContent();
+
+        $this->assertStringNotContainsString('data-auto-download', $html);
+        $this->assertStringNotContainsString('data-started', $html);
+    }
+
     public function test_the_pages_load_the_styles_of_the_application_but_not_the_application(): void
     {
         $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true);

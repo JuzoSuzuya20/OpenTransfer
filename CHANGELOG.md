@@ -21,6 +21,16 @@ published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` fol
 - The CI now refuses an image with a high vulnerability that has a fix, not only a critical one: these
   went through in 1.6.2
 
+### Fixed
+
+- The page a recipient meets while the archive of a share is prepared, and the one when it could not
+  be, wear the brand of the application: its logo in the main colour of the instance (or the logo an
+  admin uploaded) and its name as typed, instead of an arrow drawn for them and the name in capitals;
+  they also take the main colour and the light or dark choice of the browser
+- Once the archive is ready its download starts, and the page now says so ("Download started", with
+  "Download again") instead of turning on: the archive comes as a download, which left the page as it
+  was. Without JavaScript, the page still reloads by itself
+
 ## [1.6.2] — 2026-12-05
 
 ### Fixed
