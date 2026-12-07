@@ -39,6 +39,10 @@ ENV TZ=UTC
 # Caddy keeps its state in /tmp: nothing outside storage and /tmp is written at runtime
 ENV XDG_CONFIG_HOME=/tmp/caddy/config XDG_DATA_HOME=/tmp/caddy/data
 
+# The packages of the base image brought up to date first: alpine:3.24 can lag behind the fixes
+# already in its repositories (busybox, openssl), and apk add does not upgrade what is installed
+RUN apk upgrade --no-cache
+
 # Install production requirements
 # (imap, mongodb, soap et ldap retirés : aucune utilisation dans le code)
 RUN apk add --no-cache \
@@ -77,9 +81,9 @@ RUN apk add --no-cache \
 
 # Download and install tusd for the correct architecture.
 # Les empreintes sont épinglées ici : une archive altérée fait échouer le build.
-ENV TUSD_VERSION=2.10.1
-ARG TUSD_SHA256_AMD64=e8c8d7738275d2d9377db953aecbc242262d3620e77fbd3c1491361d9cea6ac8
-ARG TUSD_SHA256_ARM64=134e575a6524698b54d989958c680f0a4ec243d9622c1926e30e27c2a86e4752
+ENV TUSD_VERSION=2.10.4
+ARG TUSD_SHA256_AMD64=a55e2b9070eb360cbff39dd874090c56ba978126bff39e603e8604a9c916bff0
+ARG TUSD_SHA256_ARM64=4e5858a58108190f898d926efb23b61e7ad077754e2d5bf97fa8f336cca76bd3
 RUN if [ "$TARGETARCH" = "amd64" ]; then TUSD_SHA256="$TUSD_SHA256_AMD64"; \
     elif [ "$TARGETARCH" = "arm64" ]; then TUSD_SHA256="$TUSD_SHA256_ARM64"; \
     else echo "Unsupported architecture: $TARGETARCH" && exit 1; fi && \

@@ -268,12 +268,13 @@ jobs:
           check "liste blanche : la commande de secours rouvre la connexion (reçu $recovered)" test "$recovered" = 200
           [ "$fails" -eq 0 ]
 
-      # Bloque la publication si l'image contient une vulnérabilité critique corrigeable
+      # Bloque la publication si l'image contient une vulnérabilité haute ou critique corrigeable
+      # (les hautes passaient : busybox, openssl et tusd en 1.6.2)
       - name: Scan de vulnérabilités (Trivy)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: opentransfer:smoke
-          severity: CRITICAL
+          severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: '1'
           format: table

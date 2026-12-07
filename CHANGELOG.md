@@ -5,6 +5,22 @@ a major version for a change that needs action on an existing instance (data, co
 version for a large update, a patch version for fixes. Each version is a `vX.Y.Z` tag, and the image is
 published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` follows `main`.
 
+## [1.6.3] — unreleased
+
+### Security
+
+- The passkeys: web-auth/webauthn-lib 5.3.18, spomky-labs/cbor-php 3.5.0 and
+  spomky-labs/pki-framework 1.6.4, against 14 advisories published on 2026-12-04 and 05 (an
+  attestation chain whose validation an x5c sent as a CBOR map bypassed, memory and CPU exhausted by
+  a few kilobytes, certificate checks evaded). They only matter where passkeys are on
+- tusd 2.10.4 (was 2.10.1): the path traversal through upload IDs in its filestore (GHSA-4jc4-7xx3-gfcv,
+  fixed in 2.10.3) and 8 high vulnerabilities of its Go dependencies and standard library
+- The image upgrades the packages of its base before adding its own: busybox and openssl (libssl3,
+  libcrypto3) had fixes for 3 high vulnerabilities in the Alpine repositories that alpine:3.24 did not
+  carry yet
+- The CI now refuses an image with a high vulnerability that has a fix, not only a critical one: these
+  went through in 1.6.2
+
 ## [1.6.2] — 2026-12-05
 
 ### Fixed
