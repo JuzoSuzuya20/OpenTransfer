@@ -5,6 +5,22 @@ a major version for a change that needs action on an existing instance (data, co
 version for a large update, a patch version for fixes. Each version is a `vX.Y.Z` tag, and the image is
 published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` follows `main`.
 
+## [1.6.4] — unreleased
+
+### Security
+
+- laravel/framework 13.46.0 (was 13.45.0), against 6 advisories. The one that reached OpenTransfer:
+  memory exhausted while formatting validation messages through placeholders in the keys of an
+  array, which the recipients of a share are validated as. The 3 about X-Forwarded-Prefix did not
+  apply (the instance only trusts X-Forwarded-For from its proxies), nor the operator injection
+  in whereRelation(), wherePivot() and whereNot(), nor the redirect of enforceSameOrigin(), which
+  it does not call
+- phpseclib/phpseclib 3.0.59, lcobucci/jwt 5.7.0 and guzzlehttp/guzzle 7.18.0, against 5 more
+  advisories (one high in phpseclib, on ChaCha20-Poly1305). None reached OpenTransfer: phpseclib
+  only checks the RSA keys of OpenID Connect, and the session tokens are signed with HS256, not ECDSA
+- The other PHP and JavaScript dependencies at their latest fixes within their current versions
+  (Symfony 8.2.1, Sanctum 4.5.0, Vue 3.5.47, Sass 1.109.0…); composer audit and npm audit: 0
+
 ## [1.6.3] — 2026-12-07
 
 ### Security
