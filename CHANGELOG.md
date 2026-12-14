@@ -20,6 +20,9 @@ published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` fol
   only checks the RSA keys of OpenID Connect, and the session tokens are signed with HS256, not ECDSA
 - The other PHP and JavaScript dependencies at their latest fixes within their current versions
   (Symfony 8.2.1, Sanctum 4.5.0, Vue 3.5.47, Sass 1.109.0…); composer audit and npm audit: 0
+- The image, built again, carries sqlite-libs 3.54.1 (3 high vulnerabilities in 3.53.4; SQLite is
+  the default database of an instance) and dbus-libs 1.16.6 (1 high vulnerability, pulled in by
+  libpulse). Trivy: 4 high on the 1.6.3 image, 0 on this one
 
 ## [1.6.3] — 2026-12-07
 
