@@ -5,6 +5,31 @@ a major version for a change that needs action on an existing instance (data, co
 version for a large update, a patch version for fixes. Each version is a `vX.Y.Z` tag, and the image is
 published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` follows `main`.
 
+## [1.6.5] — unreleased
+
+### Security
+
+- Symfony 8.2.2 (was 8.2.1), against 34 advisories published this week. Those that can reach
+  OpenTransfer: the serializer the passkeys read their requests with (memory and CPU exhausted by a
+  crafted payload, where passkeys are on); mime and mailer, which write the emails of a share
+  (memory or seconds spent on a crafted header or name, a message line read as an SMTP command, an
+  address with angle brackets sent to another domain); the files of a multipart request, which
+  could point to a file of the server (the forms that take one, backgrounds and logo, are for
+  admins); the client address read from trusted forwarded headers sent on several lines. The
+  others are in parts Laravel does not use (HttpCache, UriSigner, the Symfony session handlers and
+  access_control)
+- guzzlehttp/guzzle 7.19.1: a request header used as the proxy of outgoing requests on CLI
+  application servers; OpenTransfer runs PHP-FPM, which it did not reach
+- tusd is now built from the source of its 2.10.4 release with the latest Go 1.27 and
+  golang.org/x/net 0.65.0: the published binary came with Go 1.27.4 and x/net 0.62.0, which have 8
+  high vulnerabilities in the parsing of Content-Type and Content-Disposition headers and of host
+  names, on the endpoint that receives the uploads. The clone is checked against the commit of the
+  tag, as the archive was against its digest
+- The image, built again, carries busybox 1.37.0-r35 and sqlite-libs 3.54.1-r1 (7 high
+  vulnerabilities in the image of 1.6.4)
+- The other dependencies at their latest fixes within their current versions (Laravel 13.48.0,
+  Vue 3.5.48…); composer audit and npm audit: 0
+
 ## [1.6.4] — 2026-12-14
 
 ### Security

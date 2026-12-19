@@ -16,6 +16,24 @@ RUN npm ci --no-audit --no-fund && \
     npx vite build \
     && rm -rf node_modules
 
+# tusd, built from the source of its release with the latest Go fixes: the release binaries keep
+# the Go of their day (2.10.4: Go 1.27.4 and golang.org/x/net 0.62.0, 8 high vulnerabilities).
+# Compiled on the build platform for the target one, without emulation.
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS tusd
+ARG TARGETARCH
+ARG TUSD_VERSION=2.10.4
+# The commit of the v2.10.4 tag: a tag moved elsewhere fails the build
+ARG TUSD_COMMIT=773a31ce8c7a14275044713f2022b96cdb7a5be1
+ENV GOTOOLCHAIN=local CGO_ENABLED=0
+RUN apk add --no-cache git
+WORKDIR /src
+RUN git -c advice.detachedHead=false clone --quiet --depth 1 --branch "v${TUSD_VERSION}" https://github.com/tus/tusd.git . && \
+    test "$(git rev-parse HEAD)" = "$TUSD_COMMIT" && \
+    go get golang.org/x/net@v0.65.0 && \
+    GOOS=linux GOARCH="$TARGETARCH" go build -trimpath \
+      -ldflags="-X github.com/tus/tusd/v2/cmd/tusd/cli.VersionName=v${TUSD_VERSION} -X github.com/tus/tusd/v2/cmd/tusd/cli.GitCommit=${TUSD_COMMIT} -X 'github.com/tus/tusd/v2/cmd/tusd/cli.BuildDate=$(date -u)'" \
+      -o /out/tusd ./cmd/tusd
+
 # Final production image
 FROM alpine:3.24
 
@@ -79,20 +97,8 @@ RUN apk add --no-cache \
     && ln -sf /usr/bin/php85 /usr/bin/php \
     && rm -rf /var/cache/apk/*
 
-# Download and install tusd for the correct architecture.
-# Les empreintes sont épinglées ici : une archive altérée fait échouer le build.
-ENV TUSD_VERSION=2.10.4
-ARG TUSD_SHA256_AMD64=a55e2b9070eb360cbff39dd874090c56ba978126bff39e603e8604a9c916bff0
-ARG TUSD_SHA256_ARM64=4e5858a58108190f898d926efb23b61e7ad077754e2d5bf97fa8f336cca76bd3
-RUN if [ "$TARGETARCH" = "amd64" ]; then TUSD_SHA256="$TUSD_SHA256_AMD64"; \
-    elif [ "$TARGETARCH" = "arm64" ]; then TUSD_SHA256="$TUSD_SHA256_ARM64"; \
-    else echo "Unsupported architecture: $TARGETARCH" && exit 1; fi && \
-    curl -fsSL -o /tmp/tusd.tar.gz "https://github.com/tus/tusd/releases/download/v${TUSD_VERSION}/tusd_linux_${TARGETARCH}.tar.gz" && \
-    echo "${TUSD_SHA256}  /tmp/tusd.tar.gz" | sha256sum -c - && \
-    tar -xzf /tmp/tusd.tar.gz -C /tmp && \
-    mv /tmp/tusd_linux_${TARGETARCH}/tusd /usr/local/bin/tusd && \
-    chmod +x /usr/local/bin/tusd && \
-    rm -rf /tmp/tusd.tar.gz /tmp/tusd_linux_${TARGETARCH}
+# tusd, from its build stage above
+COPY --from=tusd /out/tusd /usr/local/bin/tusd
 
 # Create necessary directories
 RUN mkdir -p /var/www/html/public /etc/php85/php-fpm.d /etc/caddy
