@@ -5,6 +5,28 @@ a major version for a change that needs action on an existing instance (data, co
 version for a large update, a patch version for fixes. Each version is a `vX.Y.Z` tag, and the image is
 published as `ghcr.io/juzosuzuya20/opentransfer:X.Y.Z` and `:X.Y`; `:latest` follows `main`.
 
+## [1.6.6] — unreleased
+
+### Security
+
+- twig/twig 3.32.1, against 4 advisories, one high: ways out of the sandbox of Twig. The email
+  templates an admin edits are rendered in that sandbox, which keeps them from running code on the
+  server; the bypasses reopened that door to an admin account
+- phpseclib/phpseclib 3.0.60, against 14 advisories (one critical, about certificates fetched
+  through AIA, and 4 high). OpenTransfer only uses it to check the RSA keys of OpenID Connect,
+  which come from the identity provider an admin configured: the oversized keys and the deeply
+  nested ASN.1 that exhaust the server would have to come from there. The others are in X.509
+  chains, SSH and SFTP, which it does not use
+- spomky-labs/pki-framework 1.7.0 (a name constraint of the certificates of a passkey
+  attestation not counted), with web-auth/webauthn-lib 5.4.2; nesbot/carbon 3.17.0 and
+  league/commonmark 2.11.5 (CPU time on crafted input, in parts OpenTransfer does not call)
+- The image, built again, carries glib 2.88.4-r1 (1 critical vulnerability, in the parsing of
+  D-Bus introspection XML; pulled in by harfbuzz). Trivy: 1 critical on the 1.6.5 image, 0 on
+  this one
+- The other dependencies at their latest fixes within their current versions (Laravel 13.49.0,
+  Guzzle 7.19.2…); laravel/socialite stays on 5.30, as 5.33 needs phpseclib 4 and the OpenID
+  Connect library still needs 3. composer audit and npm audit: 0
+
 ## [1.6.5] — 2026-12-19
 
 ### Security
